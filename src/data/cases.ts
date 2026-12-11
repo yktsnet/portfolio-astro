@@ -24,8 +24,8 @@ export const cases: CaseStudy[] = [
       en: "At a property management company, the accounts showed labor at 60% of costs, and the hours behind it were self-reported. Without changing the daily routine, clocking in became a single card tap, turning reports into records.",
     },
     followUp: {
-      ja: "契約書の作成や法人化の相談も受けている",
-      en: "Now also asked to help with contract paperwork and incorporation",
+      ja: "契約書の作成や法人化の相談にも応じた",
+      en: "Also helped with contract paperwork and incorporation",
     },
     metrics: [
       {
