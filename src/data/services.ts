@@ -36,8 +36,8 @@ export const services: Service[] = [
       en: "The Excel and paper on the floor stay as they are; only the copying and tallying behind them are automated. It starts with looking at the accounts together to see where automation would cut costs or help sales.",
     },
     proof: {
-      ja: "マンション管理会社で稼働中。勤怠の集計 −5時間/月、説明なしで初日から定着",
-      en: "Running at a property management company: −5 h/mo of attendance tallying, adopted on day one with no instructions",
+      ja: "マンション管理会社に導入。勤怠の集計 −5時間/月、説明なしで初日から定着",
+      en: "Introduced at a property management company: −5 h/mo of attendance tallying, adopted on day one with no instructions",
     },
     offerings: [
       {

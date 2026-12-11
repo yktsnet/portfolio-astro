@@ -10,11 +10,9 @@ import LucideIcon from '../components/LucideIcon.astro';
 import RepoLink from '../components/RepoLink.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ServiceCard from '../components/services/ServiceCard.astro';
-import WorkList from '../components/WorkList.astro';
 import TrailGrid from '../components/TrailGrid.astro';
 import { cases } from '../data/cases';
 import { services } from '../data/services';
-import { works } from '../data/works';
 import { gddArticle } from '../data/articles';
 import { siteConfig } from '../site.config';
 import profilePhoto from '../assets/profile/me.webp';
@@ -86,7 +84,6 @@ const sections: SectionLink[] = [
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
   { id: 'workflow', label: 'Workflow' },
-  { id: 'works', label: 'Works', mdOnly: true },
 ];
 ---
 
@@ -114,8 +111,8 @@ const sections: SectionLink[] = [
           en: "I didn't start out as an engineer.\nI was running the business, and ended up building the systems myself.",
         }}
         lead={{
-          ja: '学習塾を12年、合同会社を設立から清算まで経営してきた。いまは受託開発の企業に勤めながら、個人でも開発とコンサルを受け、マンション管理会社の外部CTOも務めている。必要になった仕組みや自分の開発基盤は、小さくOSSとして公開している。',
-          en: 'Twelve years running a tutoring school, and an LLC from founding to liquidation. Today I work at a contract development firm, take on development and consulting on my own, and serve as external CTO for a property management company, releasing the tools and development setup I build along the way as small open-source projects.',
+          ja: '学習塾を12年、合同会社を設立から清算まで経営してきた。いまは受託開発の企業に勤めながら、個人でも開発とコンサルを受け、現場で使った仕組みは公開している。',
+          en: 'Twelve years running a tutoring school, and an LLC from founding to liquidation. Today I work at a contract development firm and take on development and consulting on my own, sharing the systems I build for the floor.',
         }}
       />
     </div>
@@ -228,22 +225,4 @@ const sections: SectionLink[] = [
       </div>
     </article>
   </section>
-
-  {/* 4. Works: Services に出していない公開リポを、仕事・道具・検証を分けずに並べる。スマホでは出さない */}
-  <div class="hidden md:block">
-    <TrailGrid variant="divider" class="mt-20" />
-    <section id="works" class="mt-14 scroll-mt-32">
-      <SectionHead
-        kicker="Works"
-        title={{ ja: '作ったものの一覧', en: "Everything I've Built" }}
-        lead={{
-          ja: 'Services で紹介したもの以外の公開リポ。自分で使う道具、確かめるために作ったもの、移行のサンプルを分けずに並べている。',
-          en: 'Public repositories beyond those in Services: tools I use myself, things built to find something out, and migration samples, listed together.',
-        }}
-      />
-      <div class="mt-6">
-        <WorkList works={works} />
-      </div>
-    </section>
-  </div>
 </MainLayout>
