@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { buildContactBody } from './contact-form';
 
-// contact.astro のフォーム構造（name 属性）を最小再現する。
+// Minimal reproduction of the contact.astro form structure (name attributes).
 function makeForm(overrides?: { message?: string; turnstile?: boolean }): HTMLFormElement {
   const form = document.createElement('form');
   form.id = 'contact-form';
@@ -49,8 +49,8 @@ describe('buildContactBody', () => {
   it('is not shadowed by HTMLFormElement built-in properties (regression for the name field bug)', () => {
     const form = makeForm();
 
-    // form に name 属性が無いフォームでは form.name は '' を返し、"".value は undefined になる。
-    // buildContactBody はこの罠を経由せず入力値を返さなければならない。
+    // On a form without a name attribute, form.name returns '' and "".value is undefined.
+    // buildContactBody must return the entered value without going through this trap.
     expect(form.name).toBe('');
     expect(buildContactBody(form).name).toBe('山田太郎');
   });

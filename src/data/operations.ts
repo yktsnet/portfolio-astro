@@ -1,11 +1,11 @@
-// /services/operations/ の各節に並べる文言。組みはページ（src/pages/services/operations.astro）に書く
+// Text for the sections of /services/operations/. Layout is in the page (src/pages/services/operations.astro)
 import type { MultilingualText } from '../lib/i18n';
 import type { Fit, OfferingDetail, Step } from '../types';
 
-// 必要なものはこのページのカードにだけ出す
+// Requirements are shown only on this page's cards
 export type OperationsOfferingDetail = OfferingDetail & { needs: MultilingualText };
 
-// services.ts の offerings と同じ順に並べる（勤怠システム、Excel帳票の書類管理）
+// Same order as offerings in services.ts (attendance system, Excel form document management)
 export const offeringDetails: OperationsOfferingDetail[] = [
   {
     line: {
@@ -67,7 +67,7 @@ export const offeringDetails: OperationsOfferingDetail[] = [
   },
 ];
 
-// 経営者が頼み方を選ぶときに比べる観点。SaaS・開発会社の列は一般にそうなりやすい形を書く
+// Points a business owner compares when choosing how to order. SaaS and dev-company columns describe what they generally tend to be
 export const options: MultilingualText[] = [
   { ja: 'SaaS', en: 'SaaS' },
   { ja: '開発会社', en: 'Dev firm' },
@@ -157,7 +157,7 @@ export const misfits: Fit[] = [
   },
 ];
 
-// 記事の題名は長く、スマホでリンクが3行に折れるので、要点だけに縮めて出す
+// Article titles are long and wrap the link to 3 lines on mobile, so show a shortened key point
 export const zenn = {
   title: {
     ja: '勤怠を NFC カード1枚に集約する',

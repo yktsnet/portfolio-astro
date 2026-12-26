@@ -1,10 +1,10 @@
 ---
-// スマホでは見出しだけ出して本文を畳む組。開くのは囲む [data-fold-group] の FoldToggle で、
-// 項目ごとには開かせない（global.css の [data-fold-group]）。md 以上では開いたままにする
+// A set that shows only the heading on mobile and folds the body. It is opened by the FoldToggle of the enclosing [data-fold-group],
+// not item by item ([data-fold-group] in global.css). Stays open at md and up
 interface Props {
   as?: 'h3' | 'p';
   class?: string;
-  // 見出しがスマホで中身を示すためだけのもので、md 以上では要らないとき
+  // When the heading exists only to indicate the content on mobile and is not needed at md and up
   mobileHeadOnly?: boolean;
 }
 const { as: Tag = 'h3', class: className, mobileHeadOnly = false }: Props = Astro.props;

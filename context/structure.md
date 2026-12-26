@@ -1,50 +1,50 @@
 # structure.md
 
-## ディレクトリ構成
+## Directory layout
 
 ```
 src/
   assets/
-    photos/       # フォトギャラリー用 (.webp)。ビルド時に寸法取得・リサイズする
-    profile/      # プロフィール画像。表示の大きさに合わせてビルド時にリサイズする
-  components/     # 再利用可能なAstroコンポーネント。ページをまたいで使うものは直下に置く
-    diagram/      # SVG の図の部品（文字・箱・段の見出し）
-    services/     # サービスのページとトップのサービスのカードで使う部品
-    workflow/     # 開発の進め方のページで使う部品
-  data/           # 静的データとページの文言 (services.ts / operations.ts / workflow.ts など)
-  layouts/        # ページレイアウト
-  lib/            # ユーティリティ・APIロジック・i18n
-  pages/          # ルーティング (Astroファイル構造に対応)
+    photos/       # For the photo gallery (.webp). Dimensions are read and images resized at build time
+    profile/      # Profile images. Resized at build time to the display size
+  components/     # Reusable Astro components. Those used across pages go directly here
+    diagram/      # SVG diagram parts (text, boxes, lane headings)
+    services/     # Parts used by service pages and the service cards on the top page
+    workflow/     # Parts used by the development workflow page
+  data/           # Static data and page text (services.ts / operations.ts / workflow.ts, etc.)
+  layouts/        # Page layouts
+  lib/            # Utilities, API logic, i18n
+  pages/          # Routing (follows the Astro file structure)
     api/          # Edge Functions (Hono, prerender = false)
-  styles/         # グローバルCSS
+  styles/         # Global CSS
 ```
 
-## ルーティング
+## Routing
 
-`src/pages/` のファイル構造がそのままパスになる。`/api/*` を除き全て静的出力。
+The file structure of `src/pages/` maps directly to paths. Everything except `/api/*` is static output.
 
-サービスの詳細ページ `/services/operations/` と `/services/ai-development/` は、それぞれ専用の `.astro` ファイルで個別に組んでいる。
+The service detail pages `/services/operations/` and `/services/ai-development/` are each laid out individually in a dedicated `.astro` file.
 
-## データフロー
+## Data flow
 
-- サービス・写真は `src/data/*.ts`
-- サービスの詳細ページの文言は `src/data/<slug>.ts`（`operations.ts`・`ai-development.ts`）。組みは `src/pages/services/<slug>.astro`
-- 開発の進め方のページ（`/services/ai-development/workflow/`）の文言は `src/data/workflow.ts`。図は `DevDiagram.astro` に直書き
-- トップページの各節は `src/pages/index.astro` に直書き
-- 経歴の年表と技術の範囲は `Career.astro` に直書き
+- Services and photos are in `src/data/*.ts`
+- Service detail page text is in `src/data/<slug>.ts` (`operations.ts`, `ai-development.ts`). Layout is in `src/pages/services/<slug>.astro`
+- Text of the development workflow page (`/services/ai-development/workflow/`) is in `src/data/workflow.ts`. Diagrams are written directly in `DevDiagram.astro`
+- Top page sections are written directly in `src/pages/index.astro`
+- The career timeline and technical coverage are written directly in `Career.astro`
 
-## APIエンドポイント
+## API endpoints
 
-`src/lib/api.ts` にHonoアプリを定義。`src/pages/api/[...route].ts` がブリッジする。
+The Hono app is defined in `src/lib/api.ts`. `src/pages/api/[...route].ts` bridges it.
 
-| エンドポイント | 役割 |
+| Endpoint | Role |
 |---|---|
-| `POST /api/contact` | Turnstile検証 → Telegramへ転送 |
+| `POST /api/contact` | Turnstile verification → forward to Telegram |
 
-## 静的アセット
+## Static assets
 
 ```
 public/
-  _headers        # 静的ページに付けるセキュリティヘッダー（CSP など）
-  images/         # OGP の既定画像
+  _headers        # Security headers added to static pages (CSP, etc.)
+  images/         # Default OGP image
 ```

@@ -1,5 +1,5 @@
 ---
-// ページ内の節へのリンクをヘッダーの下に並べ、いま読んでいる節に印を付ける
+// List links to in-page sections under the header and mark the section being read
 import T from './T.astro';
 import type { SectionLink } from '../types';
 
@@ -39,9 +39,9 @@ const { sections } = Astro.props;
 
     const update = () => {
       queued = false;
-      // ヘッダーの下端を少し過ぎた節を「いま読んでいる節」とする
+      // The section just past the header's bottom edge counts as the one being read
       const line = header.offsetHeight + 32;
-      // 画面幅で隠れたリンク（mdOnly）は飛ばす。隠れた節は上端が 0 になり、常に「読んでいる節」と判定されるため
+      // Skip links hidden at this width (mdOnly). A hidden section's top is 0, so it would always count as being read
       const shown = links.map((_, i) => i).filter((i) => links[i].getClientRects().length > 0);
       if (shown.length === 0) return;
       let next = shown[0];
@@ -49,12 +49,12 @@ const { sections } = Astro.props;
         const t = targets[i];
         if (t && t.getBoundingClientRect().top <= line) next = i;
       });
-      // 最後の節が短いと上端が線まで届かないので、末尾まで来たら最後の節にする
+      // If the last section is short its top never reaches the line, so at the page end select the last section
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) next = shown[shown.length - 1];
       if (next === current) return;
       current = next;
       links.forEach((l, i) => (i === next ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
-      // 節が多くて横にあふれるページでは、印の付いたリンクを見える位置へ寄せる
+      // On pages with many sections that overflow sideways, bring the marked link into view
       nav.scrollTo({ left: links[next].offsetLeft - 20, behavior: 'smooth' });
     };
 
@@ -68,7 +68,7 @@ const { sections } = Astro.props;
 </script>
 
 <style>
-  /* 下の線は影で引く。枠線にして現在地の下線を1px 重ねると、縦にあふれてスクロールバーが出る */
+  /* Draw the bottom line with a shadow. A border overlapped 1px by the current-item marker line overflows vertically and shows a scrollbar */
   .section-nav {
     box-shadow: inset 0 -1px 0 var(--color-zinc-200);
     scrollbar-width: none;

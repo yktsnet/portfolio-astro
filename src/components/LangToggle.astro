@@ -37,7 +37,7 @@
           try {
             localStorage.setItem("portfolio_lang", newLang);
           } catch {
-            // 保存できないブラウザでも、このページの中では切り替える
+            // Switch within this page even in browsers that cannot save
           }
           updateUI(newLang);
         });

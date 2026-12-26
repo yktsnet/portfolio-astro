@@ -1,5 +1,5 @@
-// Worker の実行時にだけある組み込みモジュール。バインディングの型は api.ts の Bindings が持つので、
-// @cloudflare/workers-types は入れずに env の存在だけを宣言する
+// Built-in module that exists only at Worker runtime. Binding types are held by Bindings in api.ts, so
+// declare only that env exists, without adding @cloudflare/workers-types
 declare module 'cloudflare:workers' {
   export const env: unknown;
 }

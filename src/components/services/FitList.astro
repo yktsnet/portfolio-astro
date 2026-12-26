@@ -12,7 +12,7 @@ const { fits, misfits } = Astro.props;
 ---
 <section id="fit" class="mt-20 scroll-mt-32 sm:mt-24">
   <SectionHead size="heading" kicker="Fit" title={{ ja: '合う現場・合わない現場', en: 'Where it fits' }} />
-  {/* 読むだけの一覧なので箱に入れず、上の線の色で合う・合わないを分ける */}
+  {/* A read-only list, so no boxes; the top rule color separates fit from not fit */}
   <div class="mt-5 grid gap-10 sm:mt-6 md:grid-cols-2 md:gap-8">
     <div class="border-t-2 border-poi-accent/60 pt-5">
       <p class="type-body font-semibold text-poi-accent"><T text={{ ja: '合う現場', en: 'Fits' }} /></p>

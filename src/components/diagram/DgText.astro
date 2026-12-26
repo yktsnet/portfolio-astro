@@ -1,6 +1,6 @@
 ---
-// SVG の <text> を日英2つ出し、言語の切り替えは global.css の lang-* に任せる。
-// en を渡さないときは日本語だけを1つ出す（md 未満でしか出さない図。MainLayout が日本語に固定する）
+// Output SVG <text> in ja and en, leaving language switching to lang-* in global.css.
+// Without en, output only the Japanese one (diagrams shown only below md; MainLayout forces Japanese there)
 interface Props {
   x: number;
   y: number;

@@ -3,7 +3,7 @@ import { Image, getImage } from "astro:assets";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { photos, type Photo } from "../../data/photos";
 
-// 本文の列は max-w-5xl（1024px、左右パディング 32px×2 を除くと 960px）で頭打ちになる。full はその全幅、pair は半幅で出る
+// The body column caps at max-w-5xl (1024px; 960px excluding 32px x 2 side padding). full uses the full width, pair half
 const FULL_SIZES = "(min-width: 1024px) 960px, 100vw";
 const PAIR_SIZES = "(min-width: 1024px) 476px, 50vw";
 const FULL_WIDTHS = [480, 960, 1440, 1920];
@@ -39,7 +39,7 @@ function toSlug(text: string) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-// 1枚を全幅、続く2枚を横並びにして交互に繰り返す。横並びに1枚しか残らなければ全幅にする
+// Alternate 1 full-width photo and the next 2 side by side. If only 1 is left for a pair, make it full width
 type Chunk = { type: "full"; photo: Photo } | { type: "pair"; photos: [Photo, Photo] };
 function toRhythmChunks(items: Photo[]): Chunk[] {
   const chunks: Chunk[] = [];
@@ -76,7 +76,7 @@ function toRhythmChunks(items: Photo[]): Chunk[] {
   <div>
     {sections.map((section) => (
       <section id={section.id} class="mb-20 scroll-mt-32">
-        <!-- 見出しはスクロール中も残し、いまどのセクションかを示す -->
+        <!-- The heading stays while scrolling and shows the current section -->
         <div class="sticky top-[68px] sm:top-[76px] z-10 flex items-baseline gap-3 bg-zinc-50/90 py-3 mb-3 backdrop-blur dark:bg-poi-base/90">
           <h2 class="type-subheading font-normal text-light-accent dark:text-poi-accent">
             {section.location}

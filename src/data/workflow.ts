@@ -1,6 +1,6 @@
 import type { MultilingualText } from '../lib/i18n';
 
-// /services/ai-development/workflow/ の各節に並べる文言。図は DevDiagram.astro に直書きしている
+// Text for the sections of /services/ai-development/workflow/. Diagrams are written directly in DevDiagram.astro
 
 type Point = { no: string; title: MultilingualText; body: MultilingualText };
 type StepItem = { no: string; title: MultilingualText; tags: string[]; body: MultilingualText };
@@ -41,7 +41,7 @@ export const overviewPoints: Point[] = [
   },
 ];
 
-// 上流の2列。図の左右（顧客理解担当、実装担当）と同じ順に並べる
+// The two upstream columns. Same order as left and right in the diagram (customer-understanding owner, implementation owner)
 export const upstreamCols: { kicker: string; title: MultilingualText; items: StepItem[] }[] = [
   {
     kicker: 'Customer Understanding',
@@ -150,7 +150,7 @@ export const downstreamSteps: StepItem[] = [
   },
 ];
 
-// 架空の受注管理案件での見本
+// Sample from a fictional order management project
 export const acSampleJa = `## AC（完了条件）
 - [ ] 確認書を送り直す画面を開くと、送り先に前回の送り先が入っている
 - [ ] 前回の送り先が無い注文では、送り先を空のままにする
@@ -182,7 +182,7 @@ export const verdicts: { no: MultilingualText; ac: MultilingualText; evidence: s
     evidence: 'TestResendKeepsAddressHistory',
   },
 ];
-// 04 の補足。左が役割の分け方、右が機械で止める規則
+// Supplement to 04. Left: how roles are split; right: rules enforced mechanically
 export const decisions: { kicker: string; title: MultilingualText; items: { lead: MultilingualText; body: MultilingualText }[] }[] = [
   {
     kicker: 'Agent Architecture',

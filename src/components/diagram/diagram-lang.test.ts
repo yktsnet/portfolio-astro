@@ -2,10 +2,10 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// 図の部品は en を渡さないと日本語だけを出し、エラーにならない。md 以上の図で英語を書き忘れると、
-// 英語の表示に日本語が混ざるだけで気づけないので、ここで弾く。md 未満の図は日本語だけで出す（MainLayout）ので、逆に英語を持たせない
+// Diagram parts output Japanese only when en is omitted, without error. Forgetting English in an md-and-up diagram just
+// mixes Japanese into the English view unnoticed, so catch it here. Below-md diagrams are Japanese only (MainLayout), so they must not have English
 const DIAGRAM_DIRS = ["src/components/services", "src/components/workflow"];
-// DgText・DgNode・DgLane と、DevDiagram で付けている別名
+// DgText, DgNode, DgLane, and the aliases used in DevDiagram
 const PARTS = /<(DgText|N|Lane)\s[\s\S]*?\/>/g;
 
 const walk = (dir: string): string[] =>
@@ -14,7 +14,7 @@ const walk = (dir: string): string[] =>
     return statSync(path).isDirectory() ? walk(path) : name.endsWith(".astro") ? [path] : [];
   });
 
-// <svg ごとに切り、開きのタグに md:hidden があるものを md 未満の図とみなす
+// Split at each <svg; one whose opening tag has md:hidden counts as a below-md diagram
 const svgs = DIAGRAM_DIRS.flatMap(walk).flatMap((file) =>
   readFileSync(file, "utf8")
     .split(/(?=<svg[\s\n])/)
@@ -36,24 +36,24 @@ const missingEn = (name: string, tag: string) => {
 };
 
 describe("diagram languages", () => {
-  it("md 以上の図と md 未満の図の両方がある", () => {
+  it("has both md-and-up and below-md diagrams", () => {
     expect(svgs.some((s) => s.mobile)).toBe(true);
     expect(svgs.some((s) => !s.mobile)).toBe(true);
   });
 
-  it("md 以上の図の文字はすべて英語を持つ", () => {
+  it("all text in md-and-up diagrams has English", () => {
     const hits = svgs
       .filter((s) => !s.mobile)
       .flatMap((s) =>
         s.parts.flatMap(({ name, tag }) => {
           const lacks = missingEn(name, tag);
-          return lacks.length ? [`${s.file}: ${lacks.join(",")} が無い ${tag.replace(/\s+/g, " ")}`] : [];
+          return lacks.length ? [`${s.file}: ${lacks.join(",")} missing ${tag.replace(/\s+/g, " ")}`] : [];
         }),
       );
     expect(hits).toEqual([]);
   });
 
-  it("md 未満の図の文字は英語を持たない", () => {
+  it("text in below-md diagrams has no English", () => {
     const hits = svgs
       .filter((s) => s.mobile)
       .flatMap((s) =>

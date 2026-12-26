@@ -9,7 +9,7 @@ interface Props {
   size?: 'display' | 'heading';
 }
 const { kicker, title, lead, size = 'display' } = Astro.props;
-// 見出しの改行は sm 以上でだけ効かせる。スマホでは幅に任せて折り返す
+// Apply the heading line break only at sm and up. On mobile let it wrap to the width
 const lines = (s: string) => s.split('\n');
 ---
 <div class="max-w-3xl">

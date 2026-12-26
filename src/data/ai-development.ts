@@ -1,12 +1,12 @@
-// /services/ai-development/ の各節に並べる文言。組みはページ（src/pages/services/ai-development.astro）に書く
+// Text for the sections of /services/ai-development/. Layout is in the page (src/pages/services/ai-development.astro)
 import { services } from './services';
 import type { Fit, Metric, OfferingDetail, Step } from '../types';
 
-// 提供できることのリポと勉強会の名前は、トップのカードと同じサービスの値を読む
+// Read the repo and study session names of the offerings from the same service values as the top card
 const s = services.find((x) => x.slug === 'ai-development')!;
 
-// 導入先の数字は出せないので、変わったことを文で並べる
-// 01 の数字の位置に、出せる数（配った Skill・集計する指標・評価基準の軸と段階）を置く
+// Client figures cannot be published, so list what changed in sentences
+// Where 01 has numbers, put publishable ones (Skills distributed, metrics tallied, axes and levels of evaluation criteria)
 export const changes: Metric[] = [
   {
     value: { ja: '14', en: '14' },
@@ -25,7 +25,7 @@ export const changes: Metric[] = [
   },
 ];
 
-// 勤務先で配っているものの公開版。提供できることの各カードに、offerings と同じ順で1つずつ出す
+// Public versions of what is distributed at work. One per offering card, in the same order as offerings
 export const offeringRepos = [
   s.offerings[0].repos.find((r) => r.name === 'sdlc-kit')!,
   s.offerings[1].repos.find((r) => r.name === 'mgmt-kit')!,
@@ -58,7 +58,7 @@ export const steps: Step[] = [
   },
 ];
 
-// services.ts の offerings の先頭2つ（開発キット、エンジニアの評価）と同じ順に並べる
+// Same order as the first two offerings in services.ts (dev kit, engineer evaluation)
 export const offeringDetails: OfferingDetail[] = [
   {
     line: {
@@ -114,7 +114,7 @@ export const offeringDetails: OfferingDetail[] = [
   },
 ];
 
-// 勉強会は単独でも頼める。客先で AI を使えない社員には、評価の材料を作る場にもなる
+// The study session can be requested on its own. For staff who cannot use AI at client sites, it also creates material for evaluation
 export const training = {
   offering: s.offerings[2],
   line: {

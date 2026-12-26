@@ -20,7 +20,7 @@ import { services } from '../../data/services';
 import type { SectionLink } from '../../types';
 import { changes, offeringRepos, steps, offeringDetails, training, fits, misfits } from '../../data/ai-development';
 
-// サービス名・説明・提供できることの名前はトップのカードと同じ値を使い、文言をずらさない
+// Use the same values as the top card for service name, description, and offering names so the text does not drift
 const s = services.find((x) => x.slug === 'ai-development')!;
 const others = services.filter((x) => x.slug !== 'ai-development');
 
@@ -35,12 +35,12 @@ const sections: SectionLink[] = [
 ---
 
 <MainLayout title={s.title.en} description={`${s.title.ja}。${s.summary.ja}`} sections={sections}>
-  {/* 1. サービス名と説明、概念の図（どれもトップのカードと同じもの） */}
+  {/* 1. Service name, description, and concept diagram (all the same as the top card) */}
   <ServiceHero service={s}>
     <ServiceDiagram slot="diagram" slug={s.slug} />
   </ServiceHero>
 
-  {/* 2. 導入例: 勤務先での変化。成果の数字は出せないので、出せる数と変わったことを書く */}
+  {/* 2. Example: the change at work. Result figures cannot be published, so give publishable numbers and what changed */}
   <TrailGrid variant="divider" class="mt-14 sm:mt-16" />
   <section id="case" class="scroll-mt-32 mt-14 sm:mt-16">
     <SectionHead size="heading" kicker="Case & Results" title={{ ja: '導入例：勤務先の開発会社', en: 'Example: the development company I work for' }} />
@@ -63,7 +63,7 @@ const sections: SectionLink[] = [
     </div>
   </section>
 
-  {/* 3. 提供できること: 開発キットと評価。キットがあって初めて評価ができる */}
+  {/* 3. Offerings: dev kit and evaluation. Evaluation is possible only once the kit exists */}
   <section id="offer" class="scroll-mt-32 mt-20 sm:mt-24">
     <SectionHead size="heading" kicker="What I offer" title={{ ja: '提供できること', en: 'What I offer' }} />
     <div class="mt-5 grid gap-6 sm:mt-6 lg:grid-cols-2">
@@ -88,7 +88,7 @@ const sections: SectionLink[] = [
     </p>
   </section>
 
-  {/* 4. 進め方: 考え方はトップに任せ、ここでは導入例で実際にどうしたかだけを書く */}
+  {/* 4. Approach: leave the thinking to the top page; here only what was actually done in the example */}
   <section id="process" class="scroll-mt-32 mt-20 sm:mt-24">
     <SectionHead
       size="heading"
@@ -99,7 +99,7 @@ const sections: SectionLink[] = [
     <ProcessSteps steps={steps} />
   </section>
 
-  {/* 5. 勉強会: 単独でも頼める。評価の材料を作る場にもなる */}
+  {/* 5. Study session: can be requested alone. Also creates material for evaluation */}
   <section id="study" class="scroll-mt-32 mt-20 sm:mt-24">
     <SectionHead
       size="heading"
@@ -138,10 +138,10 @@ const sections: SectionLink[] = [
     </article>
   </section>
 
-  {/* 6. 合う現場・合わない現場 */}
+  {/* 6. Sites that fit / do not fit */}
   <FitList fits={fits} misfits={misfits} />
 
-  {/* 7. ほかのサービス */}
+  {/* 7. Other services */}
   <OtherServices
     others={others}
     extra={{

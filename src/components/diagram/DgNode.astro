@@ -3,9 +3,9 @@ import DgText from './DgText.astro';
 import { getLucideIcon } from '../../lib/lucide';
 import { textWidth } from '../../lib/svg-text';
 
-// box: 通常の工程や成果物、human: 顧客理解担当（人）が判断する所、
-// impl: 実装担当（人）が判断する所、agent: 文脈を切った別エージェント、
-// dashed: 仮置きや未確定の経路
+// box: ordinary step or deliverable, human: where the customer-understanding owner (human) decides,
+// impl: where the implementation owner (human) decides, agent: a separate agent with cut context,
+// dashed: provisional or undetermined path
 type Kind = 'box' | 'human' | 'impl' | 'agent' | 'dashed';
 
 interface Props {
@@ -19,7 +19,7 @@ interface Props {
   subEn?: string;
   kind?: Kind;
 }
-// en を渡さないときは日本語だけを1組出す（md 未満でしか出さない図）
+// Without en, output one Japanese-only set (diagrams shown only below md)
 const { x, y, w, h = 48, ja, en, subJa, subEn, kind = 'box' } = Astro.props;
 
 const isHuman = kind === 'human' || kind === 'impl';
@@ -34,7 +34,7 @@ const icon =
 const iconSize = 15;
 const gap = 6;
 
-// アイコンと文字をまとめて箱の中央に置く。字幅が言語で違うので、言語ごとに位置を出す
+// Center icon and text together in the box. Glyph widths differ by language, so compute positions per language
 const place = (text: string, cls?: string) => {
   const tw = textWidth(text, 13);
   const left = x + (w - (icon ? iconSize + gap + tw : tw)) / 2;

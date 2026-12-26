@@ -2,16 +2,16 @@ import type { MultilingualText } from "../lib/i18n";
 import type { Metric } from "../types";
 
 export type CaseStudy = {
-  // services.ts の slug。トップの CASE のリンク先と詳細ページの導入例がこれで対応する
+  // services.ts slug. Matches the top CASE link target with the detail page example
   service: string;
   lead: MultilingualText;
   action: MultilingualText;
-  // 数字の並びの最後に置く、数字にならないその後の広がり
+  // Later spread that is not a number, placed at the end of the numbers
   followUp: MultilingualText;
   metrics: Metric[];
 };
 
-// トップの CASE と詳細ページの導入例が同じ数字を出すよう、ここに1つだけ置く
+// Defined only here so the top CASE and the detail page example show the same numbers
 export const cases: CaseStudy[] = [
   {
     service: "operations",

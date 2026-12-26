@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# PreToolUse(Bash): astro dev を起動するコマンドの前に dev-preflight.sh を当て、通らなければ止める
+# PreToolUse(Bash): run dev-preflight.sh before a command that starts astro dev, and block it if the check fails
 set -u
 
 input=$(cat)
 cmd=$(jq -r '.tool_input.command // ""' <<<"$input")
 cwd=$(jq -r '.cwd // ""' <<<"$input")
 
-# 起動だけを対象にし、stop / status / logs は通す
+# Only target startup; let stop / status / logs through
 if ! grep -qE '(npx astro dev|npm run dev)([[:space:]"]|$)' <<<"$cmd" || grep -qE 'astro dev (stop|status|logs)' <<<"$cmd" \
   || grep -qE '^[[:space:]]*(grep|rg|sed|cat|echo|git) ' <<<"$cmd"; then
   exit 0
 fi
 
-# 起動先は tmux の -c、先頭の cd、hook の cwd の順に取る
+# Take the target directory from tmux -c, then a leading cd, then the hook's cwd
 dir=$(grep -oE -- 'split-window[^;&|]* -c "?[^" ]+' <<<"$cmd" | head -1 | sed -E 's/.* -c "?//')
 [[ -z "$dir" ]] && dir=$(grep -oE '^cd "?[^" &;]+' <<<"$cmd" | head -1 | sed -E 's/^cd "?//')
 [[ -z "$dir" ]] && dir=$cwd

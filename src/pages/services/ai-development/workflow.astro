@@ -26,7 +26,7 @@ const sections: SectionLink[] = [
 ---
 
 <MainLayout title="Development Workflow" description="AI と開発するときの仕組みを、顧客理解と実装の分担と別文脈での検証で図解する。" sections={sections}>
-  {/* ヒーロー */}
+  {/* Hero */}
   <section>
     <a href="/" class="inline-flex items-center gap-1.5 font-mono type-caption text-zinc-500 transition-colors duration-200 hover:text-zinc-900 dark:text-poi-muted dark:hover:text-poi-focus">
       <span aria-hidden="true">←</span> Top
@@ -49,7 +49,7 @@ const sections: SectionLink[] = [
     </p>
   </section>
 
-  {/* 01: 全体像 */}
+  {/* 01: Overview */}
   <TrailGrid variant="divider" class="mt-14 sm:mt-16" />
   <section id="overview" class="mt-14 scroll-mt-32 sm:mt-16">
     <SectionHead
@@ -101,7 +101,7 @@ const sections: SectionLink[] = [
     />
   </section>
 
-  {/* 02: 上流 */}
+  {/* 02: Upstream */}
   <section id="upstream" class="mt-20 scroll-mt-32 sm:mt-24">
     <SectionHead
       size="heading"
@@ -122,7 +122,7 @@ const sections: SectionLink[] = [
       <div data-fold-group class="border-t ui-subpanel">
       <FoldToggle variant="band" class="border-b px-6 py-3 dark:border-poi-border/60" />
       <div class="grid grid-cols-1 divide-y divide-zinc-200 md:grid-cols-2 md:divide-x md:divide-y-0 dark:divide-poi-border/60">
-        {/* Skill のラベルは本文の先頭の行に置き、スマホで見出しだけを並べたときに混ぜない */}
+        {/* Put the Skill label on the first line of the body so it does not mix in when only headings are listed on mobile */}
         {upstreamCols.map((col) => (
           <div class="p-6 sm:p-7">
             <p class="ui-kicker">{col.kicker}</p>
@@ -169,7 +169,7 @@ const sections: SectionLink[] = [
     />
   </section>
 
-  {/* 03: 下流 */}
+  {/* 03: Downstream */}
   <section id="downstream" class="mt-20 scroll-mt-32 sm:mt-24">
     <SectionHead
       size="heading"
@@ -188,13 +188,13 @@ const sections: SectionLink[] = [
         <DevDiagram kind="verify" label="約束の承認から1セッションでの実装、別文脈の確認者による判定、PRと手戻り還流までの図" />
       </div>
 
-      {/* 下段：左に01〜04の手順、右に実際の成果物（IssueのACとPRの判定表） */}
+      {/* Lower row: steps 01-04 on the left, actual deliverables on the right (Issue AC and PR verdict table) */}
       <div data-fold-group class="border-t ui-subpanel">
       <FoldToggle variant="band" class="border-b px-6 py-3 dark:border-poi-border/60" />
       <div class="grid grid-cols-1 divide-y divide-zinc-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-poi-border/60">
         <div class="flex flex-col justify-between p-6 sm:p-7 lg:col-span-7">
           <div>
-            {/* 手順の本文には、そうする理由だけを書く。やり方は上の図と見出しが示している */}
+            {/* Step bodies give only the reason. The diagram and headings above show how */}
             <p class="ui-kicker">Verification Flow</p>
             <ol class="mt-3.5 space-y-3.5">
               {downstreamSteps.map((st) => (
@@ -269,7 +269,7 @@ const sections: SectionLink[] = [
     />
   </section>
 
-  {/* 04: 補足（01〜03の後ろに小さく添える1枚のまとめ） */}
+  {/* 04: Supplement (one small summary after 01-03) */}
   <section id="decisions" class="mt-20 scroll-mt-32 sm:mt-24">
     <SectionHead
       size="heading"
@@ -307,6 +307,6 @@ const sections: SectionLink[] = [
     </div>
   </section>
 
-  {/* サービスへのリンク（2つ・右寄せ） */}
+  {/* Links to services (2, right-aligned) */}
   <OtherServices others={services} />
 </MainLayout>

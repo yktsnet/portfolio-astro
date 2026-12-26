@@ -2,13 +2,13 @@
 import T from '../T.astro';
 import type { MultilingualText } from '../../lib/i18n';
 
-// 左に今の困りごと、右に変わったあとを並べる2列
+// Two columns: current problems on the left, after the change on the right
 interface Props {
   beforeLabel: MultilingualText;
   afterLabel: MultilingualText;
   before: MultilingualText[];
   after: MultilingualText[];
-  // 上の区切り線と余白を呼び出し側で持つとき
+  // When the caller owns the top divider and spacing
   bare?: boolean;
 }
 const { beforeLabel, afterLabel, before, after, bare = false } = Astro.props;

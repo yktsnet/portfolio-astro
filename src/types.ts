@@ -9,14 +9,14 @@ export interface SiteConfig {
   url: string;
 }
 
-// ヘッダーの下に出す、ページ内の節へのリンク。mdOnly は md 未満で節ごと出さないもの
+// Links to in-page sections shown under the header. mdOnly marks sections hidden entirely below md
 export type SectionLink = { id: string; label: string | MultilingualText; mdOnly?: boolean };
 
 export type Link = { label: MultilingualText; href: string; icon?: string };
 
-// サービス詳細ページと、その節を描く部品で共有する
+// Shared by service detail pages and the parts that draw their sections
 export type Metric = { value: MultilingualText; unit: MultilingualText; label: MultilingualText };
-// 見出しはトップの PRINCIPLES と同じ言葉にし、中身はそのサービスで実際にどうしたかだけを書く
+// Headings use the same words as the top PRINCIPLES; bodies say only what was actually done for that service
 export type Step = { no: string; title: MultilingualText; done: MultilingualText };
 export type Fit = { text: MultilingualText; reason?: MultilingualText };
 export type OfferingDetail = {
