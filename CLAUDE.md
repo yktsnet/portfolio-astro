@@ -3,17 +3,17 @@
 @context/conventions.md
 @context/structure.md
 
-## コマンド
+## Commands
 
 ```bash
-npm run dev        # ローカル開発サーバー起動（http://localhost:4321）
-npm run build      # ビルド
-npm run typecheck  # Astro / TypeScript 型チェック
-npm run test       # Vitest でテスト一括実行
-npm run test:watch # Vitest ウォッチモード
+npm run dev        # Start the local dev server (http://localhost:4321)
+npm run build      # Build
+npm run typecheck  # Astro / TypeScript type check
+npm run test       # Run all tests with Vitest
+npm run test:watch # Vitest watch mode
 ```
 
-単一テストを実行する場合:
+To run a single test:
 
 ```bash
 npx vitest run src/lib/api.test.ts
@@ -21,38 +21,38 @@ npx vitest run src/lib/api.test.ts
 
 ## 検証手段
 
-PR 前に `npm run typecheck` と `npm run test` を通す。実行確認が必要な検証は PR の `## 検証手順` に書いて user に委ねる。
+Pass `npm run typecheck` and `npm run test` before a PR. Write verification that needs running the app in the PR's `## 検証手順` and leave it to the user.
 
-API（`src/lib/api.ts`）と Contact フォーム（`src/lib/contact-form.ts`）の振る舞いを変えたら、保証台帳 `docs/guarantees/`（運用は `docs/guarantees/README.md`）と、対応するテストも直す。
+When you change the behavior of the API (`src/lib/api.ts`) or the Contact form (`src/lib/contact-form.ts`), also update the guarantee ledger `docs/guarantees/` (operated per `docs/guarantees/README.md`) and the corresponding tests.
 
-## アーキテクチャの要点
+## Architecture notes
 
-### ページ描画とデータの流れ
+### Page rendering and data flow
 
-`src/data/services.ts` はトップページの Services 節、詳細ページの冒頭（サービス名・説明）、提供できることの名前のデータソース。詳細ページの残りの文言は `src/data/<slug>.ts` に置き、組みは `src/pages/services/<slug>.astro` に書く。開発の進め方のページも同じく、文言は `src/data/workflow.ts` にある。サービスごとの簡易図は `src/components/services/Diagram*.astro` に SVG で直書きしている。
+`src/data/services.ts` is the data source for the Services section of the top page, the head of each detail page (service name and description), and the offering names. Put the rest of a detail page's text in `src/data/<slug>.ts` and write the layout in `src/pages/services/<slug>.astro`. Likewise, the text of the development workflow page is in `src/data/workflow.ts`. Each service's overview diagram is written directly as SVG in `src/components/services/Diagram*.astro`.
 
-トップページの About・Services・Workflow の各節は `src/pages/index.astro` に直書きしている。About の節の年表と技術の範囲は `src/components/Career.astro` にある。`/about` はトップの About の節へ転送する。
+The About, Services, and Workflow sections of the top page are written directly in `src/pages/index.astro`. The timeline and technical coverage of the About section are in `src/components/Career.astro`. `/about` redirects to the About section of the top page.
 
-### アイコンシステム
+### Icon system
 
-**Lucide アイコン**（サービスのアイコン、ナビゲーション等）:
-- `src/lib/lucide.ts` に SVG パスを手動で列挙した独自サブセット
-- 新しいアイコンを使う際は同ファイルにエントリを追加する（npm package は使わない）
+**Lucide icons** (service icons, navigation, etc.):
+- A custom subset with SVG paths listed by hand in `src/lib/lucide.ts`
+- To use a new icon, add an entry to that file (do not use the npm package)
 
-**ブランドアイコン**（Career の技術表示に使う色付きロゴ）:
-- `src/lib/brand-icons.ts` で `simple-icons` から必要なものだけ re-export
-- 新しいブランドを追加する際は同ファイルに追記する
+**Brand icons** (colored logos used in the technology display of Career):
+- `src/lib/brand-icons.ts` re-exports only what is needed from `simple-icons`
+- To add a new brand, append it to that file
 
-### 多言語
+### Multilingual
 
-日英の両方を HTML に出し、`<html data-lang>` に応じて CSS（`global.css`）が片方を隠す。言語の初期値は `MainLayout.astro` が `localStorage` から決め（未設定時は `'ja'`）、`LangToggle.astro` が切り替える。md 未満では切り替えを出さず、保存した言語にかかわらず日本語で出す。
+Both Japanese and English are emitted into the HTML, and CSS (`global.css`) hides one according to `<html data-lang>`. `MainLayout.astro` decides the initial language from `localStorage` (`'ja'` if unset), and `LangToggle.astro` switches it. Below md, no toggle is shown and the page is Japanese regardless of the saved language.
 
-- コンポーネントに直書きする文言は `<span class="lang-ja">` と `<span class="lang-en">` を並べる
-- `src/data/` のデータに持たせる文言は `MultilingualText`（`src/lib/i18n.ts`）で `{ ja, en }` の両方を持ち、描画側で同じ2つの span に展開する
-- md 未満でしか出さないもの（スマホ版の図、`FoldToggle.astro` のボタン）は日本語だけで書く。図の部品（`src/components/diagram/`）は `en` を渡さなければ日本語だけを出す
+- For text written directly in components, place `<span class="lang-ja">` and `<span class="lang-en">` side by side
+- Text held in `src/data/` carries both `{ ja, en }` as `MultilingualText` (`src/lib/i18n.ts`), and the renderer expands it into the same two spans
+- Write things shown only below md (mobile diagrams, the `FoldToggle.astro` button) in Japanese only. The diagram parts (`src/components/diagram/`) output Japanese only when `en` is not passed
 
-### API レイヤー
+### API layer
 
-Hono アプリを `src/lib/api.ts` に定義し、`src/pages/api/[...route].ts` がブリッジする。
-Edge Functions として動作するため `prerender = false` を設定済み。
-Cloudflare バインディング（D1・ASSETS・シークレット）は `c.env` 経由でのみアクセスする。
+The Hono app is defined in `src/lib/api.ts`, and `src/pages/api/[...route].ts` bridges it.
+`prerender = false` is set because it runs as Edge Functions.
+Access Cloudflare bindings (D1, ASSETS, secrets) only via `c.env`.

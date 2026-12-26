@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { services } from "./services";
 
-// 日英どちらかが空のまま出ると、片方の言語で文言が消える
+// If either ja or en is empty, text disappears in that language
 const collectTexts = (value: unknown, path: string, out: [string, unknown][]) => {
   if (value && typeof value === "object") {
     const obj = value as Record<string, unknown>;

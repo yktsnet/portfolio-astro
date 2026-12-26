@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* スクロールバーやフォームの部品など、ブラウザが描く部分もテーマに合わせる */
+/* Match browser-drawn parts such as scrollbars and form controls to the theme */
 :root {
   color-scheme: light;
 }
@@ -11,14 +11,14 @@
   color-scheme: dark;
 }
 
-/* テーマを切り替える瞬間だけ遷移を止める（ThemeToggle）。切り替えボタンのアイコンの動きは残す */
+/* Stop transitions only at the moment of theme switching (ThemeToggle). Keep the toggle icon's motion */
 .theme-switching *:not(theme-toggle svg),
 .theme-switching *::before,
 .theme-switching *::after {
   transition: none !important;
 }
 
-/* テーマの切り替えで画面全体をクロスフェードする時間（ThemeToggle） */
+/* Duration of the full-page crossfade on theme switching (ThemeToggle) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 300ms;
@@ -61,7 +61,7 @@
   }
 }
 
-/* 見出しは行の長さをそろえ、対応するブラウザでは文節の切れ目で折り返す */
+/* Balance heading line lengths, and wrap at phrase boundaries where the browser supports it */
 @layer base {
   h1,
   h2,
@@ -74,8 +74,8 @@
   }
 }
 
-/* 文字の大きさはこの type-* だけで指定する（text-sm などの直書きは src/styles/type-scale.test.ts が弾く）。
-   行間は Tailwind の text-* と同じく既定を持ち、leading-* を書けばそちらが勝つ。2段のものは sm 以上で大きくなる */
+/* Set font sizes only with these type-* (hard-coded text-sm etc. are rejected by src/styles/type-scale.test.ts).
+   Line height has a default like Tailwind text-*, and leading-* wins if written. Two-step ones get larger at sm and up */
 @utility type-display {
   font-size: var(--text-xl);
   line-height: var(--tw-leading, var(--text-xl--line-height));
@@ -137,7 +137,7 @@
   @apply underline underline-offset-2 transition-colors hover:decoration-2 hover:decoration-light-accent dark:hover:decoration-poi-accent;
 }
 
-/* ページ間で揃える外枠とラベルの基本形 */
+/* Basic outer frame and label shared across pages */
 @utility ui-card {
   @apply rounded-xl border border-zinc-200 bg-white dark:border-poi-border/70 dark:bg-poi-panel/15;
 }
@@ -153,7 +153,7 @@
 
 @layer utilities {
   :root {
-    /* poi-accent の実体色。ライト=ピンク(#b03e78) / ダーク=ティール(#5de4c7)。ライトは背景 zinc-50 との文字のコントラスト 4.5:1 を満たす濃さにしている */
+    /* Actual color of poi-accent. Light = pink (#b03e78) / dark = teal (#5de4c7). Light is dark enough for 4.5:1 text contrast on the zinc-50 background */
     --color-accent: 176 62 120;
   }
 
@@ -162,7 +162,7 @@
   }
 }
 
-/* スマホでは本文を畳み、節ごとに FoldToggle でまとめて開く。md 以上では常に開く */
+/* On mobile fold bodies and open them per section with FoldToggle. Always open at md and up */
 @media (width < 48rem) {
   [data-fold-group]:not([data-open]) .fold-body { display: none; }
 }
@@ -176,9 +176,9 @@ html:not([data-lang="en"]) .lang-en {
 }
 
 
-/* サービスの簡易図。SVG の線と文字をテーマに追従させる */
+/* Service overview diagrams. SVG lines and text follow the theme */
 .dg {
-  /* 図の文字は等幅の字幅を前提に配置している（src/lib/svg-text.ts） */
+  /* Diagram text placement assumes monospace glyph widths (src/lib/svg-text.ts) */
   font-family: var(--font-mono);
   --dg-ink: #52525b;
   --dg-soft: #d4d4d8;
@@ -197,20 +197,20 @@ html:not([data-lang="en"]) .lang-en {
 .dg .dg-box { stroke: var(--dg-soft); fill: var(--dg-panel); stroke-width: 1.4; }
 .dg .dg-acc { stroke: rgb(var(--color-accent)); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .dg .dg-accbox { stroke: rgb(var(--color-accent) / 0.65); fill: rgb(var(--color-accent) / 0.06); stroke-width: 1.4; }
-/* 図を段に分ける枠。中の箱より弱く見せる */
+/* Frame dividing a diagram into tiers. Looks weaker than the boxes inside */
 .dg .dg-lane { stroke: var(--dg-soft); fill: none; stroke-width: 1.2; stroke-dasharray: 4 4; }
 .dg .dg-mk { fill: var(--dg-ink); }
 .dg .dg-text { fill: var(--dg-text); font-size: 13px; }
 .dg .dg-small { fill: var(--dg-muted); font-size: 11.5px; }
 .dg .dg-acctext { fill: rgb(var(--color-accent)); font-size: 13px; font-weight: 600; }
 
-/* 開発の進め方のページで、フェーズをつなぐ矢印の点線 */
+/* Dotted arrows connecting phases on the development workflow page */
 .dg .wf-dashed { stroke-dasharray: 4 4; }
 .dg .wf-strong { stroke-width: 2.2; }
 .dg .wf-goto { stroke-dasharray: 4 3; fill: none; }
 .dg .dg-muted-text { fill: var(--dg-muted); font-size: 13px; }
 
-/* マウスで描く方眼（TrailGrid.astro）。ライト・ダークで色を持ち替える */
+/* Grid drawn with the mouse (TrailGrid.astro). Colors differ between light and dark */
 .trail-grid {
   --trail-line: rgb(228 228 231 / 0.8);
   --trail-gray-1: #d4d4d8;
@@ -229,7 +229,7 @@ html:not([data-lang="en"]) .lang-en {
   --trail-pink: #d482ab;
   --trail-lime: #a6e3a1;
 }
-/* 上端と下端の線は半分が枠の外にはみ出すので、切らずに出す */
+/* Half of the top and bottom edge lines extends outside the frame, so show it without clipping */
 .trail-grid-svg { display: block; overflow: visible; }
 .trail-grid-line { fill: none; stroke: var(--trail-line); }
 .trail-grid-pixel {

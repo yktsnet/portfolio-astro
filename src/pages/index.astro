@@ -18,7 +18,7 @@ import { siteConfig } from '../site.config';
 import profilePhoto from '../assets/profile/me.webp';
 import type { SectionLink } from '../types';
 
-// 見出しの「決めるのは経営から、作るのは現場から、渡すのは教育から」を1枚ずつに分ける
+// Split the heading (decide from management, build from the field, hand over from teaching) into one card each
 const origins = [
   {
     tag: 'DECIDE',
@@ -49,7 +49,7 @@ const origins = [
   },
 ];
 
-// 顧客理解と実装の分担（全体）、上流、下流の順。詳細ページの3つの図と同じ並び
+// Order: customer understanding / implementation split (overall), upstream, downstream. Same as the 3 diagrams on the detail page
 const flow = [
   {
     icon: 'users',
@@ -88,15 +88,15 @@ const sections: SectionLink[] = [
 ---
 
 <MainLayout title={siteConfig.author} sections={sections}>
-  {/* 1. About: どういう人か・なぜ1人で回せるかを先に完結させる */}
+  {/* 1. About: first complete who this person is and why one person can run it all */}
   <section id="about" class="scroll-mt-32">
     <div class="flex items-center gap-6">
-      {/* 元画像は 3:2 で、正方形に object-cover で切り抜く。高さを埋める幅（表示幅の 1.5 倍）を sizes に渡して、ぼけない解像度を選ばせる */}
+      {/* The original image is 3:2, cropped square with object-cover. Pass sizes the width that fills the height (1.5x display width) so a sharp resolution is picked */}
       <Image src={profilePhoto} alt="Katsuhiro Yamakawa" widths={[144, 168, 288, 336, 432, 504]} sizes="(min-width: 640px) 168px, 144px" loading="eager" fetchpriority="high" class="h-24 w-24 shrink-0 rounded-full object-cover sm:h-28 sm:w-28" />
       <div>
         <h1 class="type-display font-semibold tracking-tight text-zinc-900 dark:text-poi-focus">Katsuhiro Yamakawa</h1>
         <a href="https://github.com/yktsnet" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1.5 font-mono type-subheading text-poi-accent hover:underline focus-visible:underline outline-hidden">
-          {/* ヘッダーの GitHub のリンクと同じ塗りのロゴ */}
+          {/* Filled logo, same as the GitHub link in the header */}
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" /></svg>
           yktsnet
         </a>
@@ -117,15 +117,15 @@ const sections: SectionLink[] = [
       />
     </div>
 
-    {/* About の下は1つの段。左に考え方と経歴、右に実例と技術を置き、2列の高さをそろえる。
-        スマホでは 原則・実例・技術・経歴 の順に並べたいので、列の箱を外して order で並べ替える */}
-    {/* 罫線の代わりに TrailGrid で区切る */}
+    {/* Below About is one row: ideas and career on the left, case and skills on the right, with matching column heights.
+        On mobile the order should be principles, case, skills, career, so unwrap the column boxes and reorder with order */}
+    {/* Separate with TrailGrid instead of a rule */}
     <TrailGrid variant="divider" class="mt-10 sm:mt-12" />
     <div class="mt-10 flex flex-col sm:mt-12 md:grid md:grid-cols-2 md:items-start md:gap-x-12">
       <div class="contents md:block">
         <div data-fold-group class="order-1">
           <p class="font-mono type-caption tracking-widest uppercase text-zinc-500 dark:text-poi-muted">PRINCIPLES</p>
-          {/* 箱はリンクになるものと図に使う。ここは読むだけなので線で区切る */}
+          {/* Boxes are for links and diagrams. This is read-only, so separate with lines */}
           <FoldToggle class="mt-4" />
           <ol class="mt-4 space-y-5 md:space-y-7">
             {origins.map((o) => (
@@ -160,7 +160,7 @@ const sections: SectionLink[] = [
     </div>
   </section>
 
-  {/* 2. Services: 開発と、事務・採用を、同じエンジニアリングで変えるという1つの話として出す */}
+  {/* 2. Services: present changing development and office work/hiring with the same engineering as one story */}
   <TrailGrid variant="divider" class="mt-20 sm:mt-24" />
   <section id="services" class="mt-16 scroll-mt-32 sm:mt-20">
     <SectionHead
@@ -175,7 +175,7 @@ const sections: SectionLink[] = [
     </div>
   </section>
 
-  {/* 3. Workflow: AIと開発するときの自分の進め方（Servicesとは独立した3本目の柱） */}
+  {/* 3. Workflow: own way of working with AI (a third pillar independent of Services) */}
   <TrailGrid variant="divider" class="mt-20 sm:mt-24" />
   <section id="workflow" class="mt-16 scroll-mt-32 sm:mt-20">
     <SectionHead
@@ -190,7 +190,7 @@ const sections: SectionLink[] = [
       }}
     />
 
-    {/* md 以上はカード全体がリンク。スマホは中に開閉があるので、押し間違えないようボタンだけをリンクにする */}
+    {/* At md and up the whole card is a link. On mobile it contains a toggle, so only the button links to avoid mis-taps */}
     <article data-fold-group class="group relative mt-10 overflow-hidden ui-card transition-colors duration-200 sm:mt-12 md:hover:border-poi-accent/50 dark:md:hover:border-poi-accent/50">
       <FoldToggle variant="band" class="border-b ui-subpanel px-6 py-3" />
       <div class="grid divide-y divide-zinc-200 md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-poi-border/60">
@@ -211,7 +211,7 @@ const sections: SectionLink[] = [
       </div>
 
       <div class="flex flex-col gap-4 border-t ui-subpanel p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5 lg:px-9">
-        {/* スマホではボタンの行き先の workflow のページに同じ記事のリンクがあるので、ここでは出さない */}
+        {/* On mobile the workflow page the button leads to links the same article, so omit it here */}
         <div class="relative z-10 hidden flex-wrap items-center gap-x-5 gap-y-2 md:flex">
           <RepoLink {...gddArticle} />
         </div>

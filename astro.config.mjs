@@ -8,7 +8,7 @@ export default defineConfig({
   output: 'static',
   adapter: cloudflare({
     imageService: 'compile',
-    // PR の CI は Cloudflare の認証情報を持たない。静的出力の build は remote バインディングを読まないので、切って通す
+    // PR CI has no Cloudflare credentials. A static-output build does not read remote bindings, so turn them off to pass
     remoteBindings: process.env.CF_REMOTE_BINDINGS !== 'false',
   }),
   vite: {
@@ -20,14 +20,14 @@ export default defineConfig({
       external: ["node:fs", "node:path"],
     },
   },
-  // 描画を止める CSS の往復を消すため、ページの CSS を HTML に埋め込む
+  // Inline page CSS into the HTML to remove the render-blocking CSS round trip
   build: {
     inlineStylesheets: 'always',
   },
   integrations: [sitemap()],
   redirects: {
     '/about': '/#about',
-    // 消したページへの被リンク（Zenn の記事など）を切らないため、今の対応する場所へ送る
+    // Redirect to the current equivalents so that backlinks to removed pages (Zenn articles etc.) do not break
     '/impact': '/services/operations/',
     '/works': '/#services',
     '/principles': '/#about',

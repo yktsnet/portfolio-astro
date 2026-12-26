@@ -10,8 +10,8 @@ interface Props {
 }
 const { title, body, fix } = Astro.props;
 ---
-{/* 節の仕組みが防ぐ AI 開発のアンチパターン。破線の枠で、上の実線のカードとは別の補足だと分かるようにする。
-    起きることだけを書くと読み手が対策を探すことになるので、矢印の1行でこの節の対策を添える */}
+{/* AI development anti-pattern that the section's mechanism prevents. A dashed frame marks it as a note distinct from the solid cards above.
+    Stating only what happens leaves readers hunting for the fix, so an arrow line adds this section's countermeasure */}
 <aside class="mt-4 rounded-xl border border-dashed border-zinc-300 px-5 py-4 sm:px-6 dark:border-poi-border">
   <p class="ui-kicker flex items-center gap-1.5">
     <LucideIcon name="x" class="h-3 w-3" />

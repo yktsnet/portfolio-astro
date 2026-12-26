@@ -3,10 +3,10 @@ import DgText from '../diagram/DgText.astro';
 
 const label = '開発キットで成果物と利用状況をそろえ、それをマネジメントが同じ基準で読んで評価し、評価から育成と採用を決め、育成で決まった次に伸ばす軸に合わせて開発キットから配る図';
 ---
-{/* 言いたいのは「開発でそろえた成果物を、マネジメントが同じ基準で読んで評価・育成・採用に使う」こと。
-    上の段が開発、下の段がマネジメントで、育成で決まった軸が開発キットへ戻る。研修はこの外にあるので入れない */}
-{/* スマホ用。幅 440 のまま縮めると文字が 9px ほどになるので、同じ組みを幅 320 に詰めて別に持つ。
-    評価の上に浮かせていた「可視化」は、狭いと隣の言葉とぶつかるので箱の中に入れる。md 未満は日本語だけで出すので、英語は持たない */}
+{/* The point: "management reads the deliverables standardized in development by the same criteria and uses them for evaluation, training, and hiring".
+    Top tier is development, bottom is management; the axes set through training return to the dev kit. Onboarding courses are outside this, so omitted */}
+{/* Mobile version. Shrinking the 440 width makes text about 9px, so keep a separate copy of the same layout packed into width 320.
+    The "visualize" label floating above evaluation would hit neighbors when narrow, so it goes inside the box. Below md is Japanese only, so no English */}
 <svg class="dg mx-auto block h-auto w-full max-w-[340px] md:hidden" viewBox="0 0 320 338" role="img" aria-label={label}>
   <defs>
     <marker id="dg-ai-mk-sp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="dg-mk" d="M0 1L9 5L0 9z" /></marker>
@@ -57,18 +57,18 @@ const label = '開発キットで成果物と利用状況をそろえ、それ�
     <marker id="dg-ai-mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="dg-mk" d="M0 1L9 5L0 9z" /></marker>
   </defs>
 
-  {/* 2つの段 */}
+  {/* The two tiers */}
   <rect class="dg-lane" x="2" y="2" width="436" height="112" rx="10" />
   <DgText x={14} y={21} ja="開発" en="Development" class="dg-small" anchor="start" />
   <rect class="dg-lane" x="2" y="126" width="436" height="210" rx="10" />
   <DgText x={50} y={145} ja="マネジメント" en="Management" class="dg-small" anchor="start" />
 
-  {/* 段をまたぐ矢印: そろった成果物を評価が読む、育成で決まった軸がキットへ戻る */}
+  {/* Arrows across tiers: evaluation reads the standardized deliverables, axes set in training return to the kit */}
   <path class="dg-line" marker-end="url(#dg-ai-mk)" d="M354 102 V183 H294" />
   <DgText x={346} y={143} ja="同じ基準で読む" en="Same criteria" class="dg-small" anchor="end" />
   <path class="dg-line" marker-end="url(#dg-ai-mk)" d="M30 254 V106" />
 
-  {/* 開発の段: キットを配ると、成果物と利用状況がそろう */}
+  {/* Development tier: distributing the kit yields consistent deliverables and usage data */}
   <rect class="dg-box" x="16" y="32" width="140" height="70" rx="8" />
   <g class="dg-line" transform="translate(75, 38) scale(0.9)">
     <path d="m7.5 4.27 9 5.15" /><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" />
@@ -85,7 +85,7 @@ const label = '開発キットで成果物と利用状況をそろえ、それ�
   <DgText x={354} y={78} ja="そろった成果物" en="Aligned output" />
   <DgText x={354} y={93} ja="と利用状況" en="and usage" class="dg-small" />
 
-  {/* マネジメントの段: 評価（可視化。ここだけアクセント色）から、育成と採用を決める */}
+  {/* Management tier: from evaluation (visualization; the only accent color here), decide training and hiring */}
   <DgText x={220} y={145} ja="可視化" en="Make visible" class="dg-small" />
   <rect class="dg-accbox" x="150" y="150" width="140" height="66" rx="8" />
   <g class="dg-acc" transform="translate(209, 156) scale(0.9)">

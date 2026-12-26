@@ -13,7 +13,7 @@ interface PhotoGroup {
 }
 
 // ── Edit here to update metadata for each batch of photos ──
-// 写真は src/assets/photos/NNN.webp に置き、その番号を含む範囲をここに足す
+// Put photos at src/assets/photos/NNN.webp and add a range containing the number here
 export const photoGroups: PhotoGroup[] = [
   { range: [1,   33],  location: "Croatia",  date: "2024.03" },
   { range: [34,  41],  location: "Japan", date: "2019.07" },

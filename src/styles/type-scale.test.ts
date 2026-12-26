@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// ページごとに文字の大きさを直書きすると、同じ役割の文字がページ間でずれる。大きさは global.css の type-* だけで指定する
+// Hard-coding font sizes per page makes text in the same role differ between pages. Set sizes only with type-* in global.css
 const RAW_SIZE = /(?<![\w-])(?:[a-z]+:)*text-(?:xs|sm|base|lg|[2-9]?xl|\[[^\]]+\])(?![\w-])/g;
 const TARGET = /\.astro$/;
 
@@ -13,7 +13,7 @@ const walk = (dir: string): string[] =>
   });
 
 describe("type scale", () => {
-  it("text-* で文字の大きさを直書きしていない", () => {
+  it("does not hard-code font sizes with text-*", () => {
     const hits = walk("src").flatMap((file) =>
       readFileSync(file, "utf8")
         .split("\n")

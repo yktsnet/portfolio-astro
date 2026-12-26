@@ -17,11 +17,11 @@ import { services } from '../../data/services';
 import type { SectionLink } from '../../types';
 import { offeringDetails, options, compare, steps, fits, misfits, zenn } from '../../data/operations';
 
-// サービス名・説明・提供できることの名前はトップのカードと同じ値を使い、文言をずらさない
+// Use the same values as the top card for service name, description, and offering names so the text does not drift
 const s = services.find((x) => x.slug === 'operations')!;
 const others = services.filter((x) => x.slug !== 'operations');
 
-// 数字はトップの CASE と同じ値を使い、言い方をずらさない
+// Use the same values as the top CASE so the wording does not drift
 const { metrics } = cases.find((c) => c.service === 'operations')!;
 
 const sections: SectionLink[] = [
@@ -35,12 +35,12 @@ const sections: SectionLink[] = [
 ---
 
 <MainLayout title={s.title.en} description={`${s.title.ja}。${s.summary.ja}`} sections={sections}>
-  {/* 1. サービス名と説明、概念の図（どれもトップのカードと同じもの） */}
+  {/* 1. Service name, description, and concept diagram (all the same as the top card) */}
   <ServiceHero service={s}>
     <ServiceDiagram slot="diagram" slug={s.slug} />
   </ServiceHero>
 
-  {/* 2. 導入の結果: 数字、事例の背景、経緯を書いた記事 */}
+  {/* 2. Results: numbers, case background, and the article on how it went */}
   <TrailGrid variant="divider" class="mt-14 sm:mt-16" />
   <section id="case" class="scroll-mt-32 mt-14 sm:mt-16">
     <SectionHead size="heading" kicker="Case & Results" title={{ ja: '導入例：マンション管理会社', en: 'Example: a property management company' }} />
@@ -66,7 +66,7 @@ const sections: SectionLink[] = [
     </div>
   </section>
 
-  {/* 3. 提供できること */}
+  {/* 3. Offerings */}
   <section id="offer" class="scroll-mt-32 mt-20 sm:mt-24">
     <SectionHead size="heading" kicker="What I offer" title={{ ja: '提供できること', en: 'What I offer' }} />
     <div class="mt-5 grid gap-6 sm:mt-6 lg:grid-cols-2">
@@ -87,7 +87,7 @@ const sections: SectionLink[] = [
     </div>
   </section>
 
-  {/* 3b. ほかの頼み方との違い: 経営者が SaaS や開発会社と比べて選べるようにする */}
+  {/* 3b. Difference from other ways of ordering: lets a business owner compare with SaaS or a dev company and choose */}
   <section id="compare" class="scroll-mt-32 mt-20 sm:mt-24">
     <SectionHead size="heading" kicker="Comparison" title={{ ja: 'SaaS・開発会社との違い', en: 'Compared with SaaS and dev firms' }} />
     <div data-fold-group class="ui-card mt-5 overflow-hidden sm:mt-6">
@@ -97,7 +97,7 @@ const sections: SectionLink[] = [
           <p class:list={['px-5 py-3.5 type-caption font-semibold', i === 2 ? 'text-poi-accent' : 'text-zinc-500 dark:text-poi-muted']}><T text={o} /></p>
         ))}
       </div>
-      {/* スマホでは自分の場合だけを出す。SaaS と開発会社は、4行をまとめて開く1つのボタンで出し、開くと左右に並ぶ */}
+      {/* On mobile show only our case. SaaS and dev company open via one button covering 4 rows, side by side when open */}
       <FoldToggle variant="band" class="border-b ui-subpanel px-5 py-3">
         SaaS・開発会社の場合と並べる
       </FoldToggle>
@@ -125,7 +125,7 @@ const sections: SectionLink[] = [
     </p>
   </section>
 
-  {/* 4. 進め方: 考え方はトップに任せ、ここでは導入例で実際にどうしたかだけを書く */}
+  {/* 4. Approach: leave the thinking to the top page; here only what was actually done in the example */}
   <section id="process" class="scroll-mt-32 mt-20 sm:mt-24">
     <SectionHead
       size="heading"
@@ -136,10 +136,10 @@ const sections: SectionLink[] = [
     <ProcessSteps steps={steps} />
   </section>
 
-  {/* 5. 合う現場・合わない現場 */}
+  {/* 5. Sites that fit / do not fit */}
   <FitList fits={fits} misfits={misfits} />
 
-  {/* 6. ほかのサービス */}
+  {/* 6. Other services */}
   <OtherServices others={others} />
 </MainLayout>
 

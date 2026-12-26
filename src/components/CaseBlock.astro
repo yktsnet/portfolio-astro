@@ -8,13 +8,13 @@ interface Props {
 }
 const { study: c } = Astro.props;
 const tile = 'rounded-lg bg-zinc-100/80 px-3.5 py-3 dark:bg-poi-panel/40';
-// 数字と文字で字の高さが違うので、行の高さを固定して下の説明の位置をそろえる
+// Digits and characters differ in glyph height, so fix the line height to align the descriptions below
 const head = 'flex h-7 items-end whitespace-nowrap';
-// 面の幅だと説明が1文字だけ次の行へ落ちるので、行の長さをそろえ、対応するブラウザでは文節で折り返す
+// At panel width a single character of the description drops to the next line, so balance line lengths and wrap at phrase boundaries where the browser supports it
 const label = 'mt-1 text-balance [word-break:auto-phrase] type-caption leading-5 text-zinc-600 dark:text-poi-muted';
 ---
-{/* PRINCIPLES の隣に置き、原則がどう数字になったかを1件で見せる。
-    全体は箱に入れず、数字とその後の発展だけを同じ大きさの面に載せる */}
+{/* Placed next to PRINCIPLES to show in one case how a principle turned into numbers.
+    Do not box the whole; only the numbers and what came after sit on surfaces of the same size */}
 <div>
   <p class="font-mono type-caption tracking-widest uppercase text-zinc-500 dark:text-poi-muted">CASE</p>
   <p class="mt-4 type-subheading font-semibold leading-relaxed text-zinc-900 dark:text-poi-focus"><T text={c.lead} /></p>

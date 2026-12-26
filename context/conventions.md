@@ -1,53 +1,53 @@
 # conventions.md
 
-## ファイル命名
+## File naming
 
-| 対象 | 規則 | 例 |
+| Target | Rule | Example |
 |---|---|---|
-| Astroコンポーネント | PascalCase | `SiteHeader.astro`, `ServiceCard.astro` |
-| ページファイル | kebab-case | `contact.astro`, `index.astro` |
-| TypeScriptモジュール | kebab-case | `brand-icons.ts`, `site.config.ts` |
-| CSSファイル | kebab-case | `global.css` |
+| Astro components | PascalCase | `SiteHeader.astro`, `ServiceCard.astro` |
+| Page files | kebab-case | `contact.astro`, `index.astro` |
+| TypeScript modules | kebab-case | `brand-icons.ts`, `site.config.ts` |
+| CSS files | kebab-case | `global.css` |
 
-## コンポーネント
+## Components
 
-- Astroコンポーネントをデフォルトとし、クライアント側の振る舞いは `<script>` または Custom Elements で書く
-- コンポーネントは `src/components/` に配置
+- Default to Astro components; write client-side behavior with `<script>` or Custom Elements
+- Place components in `src/components/`
 
 ## TypeScript
 
 - `strict: true`
-- `as any` は外部環境バインディング（Cloudflare `c.env`）に限定して使用
-- 型定義はモジュール内にローカルで定義する。複数ファイルで共有する型のみ `src/types.ts` に集約
+- Use `as any` only for external environment bindings (Cloudflare `c.env`)
+- Define types locally within the module. Only types shared by multiple files go in `src/types.ts`
 
-## スタイリング
+## Styling
 
-Tailwind CSSのユーティリティクラスを使用。グローバルスタイルは `src/styles/global.css`。
+Use Tailwind CSS utility classes. Global styles are in `src/styles/global.css`.
 
-本文は `font-sans`（ゴシック）で組む。`font-mono`（等幅）はサイト名・英字のラベル・数字・コード・リポ名・図の中の文字に限る。図は等幅の字幅で文字の位置を決めているので、`.dg` に等幅を指定している。
+Set body text in `font-sans` (gothic). Limit `font-mono` (monospace) to the site name, English labels, numbers, code, repo names, and text inside diagrams. Diagrams position text by monospace glyph widths, so `.dg` specifies monospace.
 
-`ui-card` の箱はリンクになるものと図を入れるものに使う。読むだけの一覧は箱に入れず、線で区切る。図や本文を含む大きなカードは、md 以上ではカード全体をリンクにし、スマホでは「詳しく見る」のボタンだけをリンクにする。スマホではカードが1画面を超え、全体をリンクにすると画面のどこに触れても遷移する。
+Use `ui-card` boxes for things that are links and things that hold diagrams. Do not box read-only lists; separate them with lines. A large card containing a diagram or body text is a link as a whole at md and up; on mobile only the 「詳しく見る」 button is a link. On mobile the card exceeds one screen, and if the whole card were a link, touching anywhere on the screen would navigate.
 
-スマホでは `Fold.astro` で本文を畳む。md 以上では開いたままになる。開くのは節やカードごとに1つ置く `FoldToggle.astro` のボタンで、ボタンを囲む `data-fold-group` の中をまとめて開く。項目ごとに開く仕組みにはしない。畳むのは中身（理由の説明・手順の本文・比較の相手側）で、主張（見出し・要約・数字・図）と行き先（詳細ページやリポへのリンク）は常に出す。畳むかどうかは節の長さでは決めない。ページ内の節へのリンクは `MainLayout` の `sections` に渡すとヘッダーの下に並ぶ。
+On mobile, fold body text with `Fold.astro`. It stays open at md and up. It is opened by one `FoldToggle.astro` button per section or card, which opens everything inside the `data-fold-group` surrounding the button. Do not make items open one by one. Fold the contents (explanations of reasons, step bodies, the other side of a comparison); always show the claims (headings, summaries, numbers, diagrams) and destinations (links to detail pages or repos). Do not decide whether to fold by section length. Links to in-page sections line up under the header when passed to `sections` of `MainLayout`.
 
-文字の大きさは `global.css` の `type-*` で指定し、`text-sm` や `text-[13px]` のような直書きはしない。`src/styles/type-scale.test.ts` が直書きを弾く。`type-*` は大きさだけを決めるので、行間・太さ・色は `leading-*` などで別に書く。
+Set font sizes with `type-*` in `global.css`; do not hard-code them like `text-sm` or `text-[13px]`. `src/styles/type-scale.test.ts` rejects hard-coding. `type-*` decides only size, so write line height, weight, and color separately with `leading-*` and the like.
 
-| クラス | 大きさ（スマホ → sm 以上） | 使う場所 |
+| Class | Size (mobile → sm and up) | Where used |
 |---|---|---|
-| `type-display` | 20px → 24px | ページの見出し（h1）、トップの節の見出し、サイト名 |
-| `type-heading` | 18px → 20px | 詳細ページの節の見出し（h2）、サービスのカードの見出し |
-| `type-subheading` | 15px → 16px | カードや手順の見出し（h3）、`/contact/` の節の見出し、写真の国名 |
-| `type-lead` | 14px → 15px | 見出しの直下の導入文 |
-| `type-metric` | 30px → 36px | 導入例の数字 |
-| `type-body` | 14px | 本文 |
-| `type-small` | 13px | 表・箇条書き・カード内の説明 |
-| `type-caption` | 12px | 注記・リンク・小さな見出し |
-| `type-label` | 11px | 英字のラベル（DECIDE、OPERATIONS など） |
+| `type-display` | 20px → 24px | Page heading (h1), top page section headings, site name |
+| `type-heading` | 18px → 20px | Detail page section headings (h2), service card headings |
+| `type-subheading` | 15px → 16px | Card and step headings (h3), section headings of `/contact/`, photo country names |
+| `type-lead` | 14px → 15px | Intro text right under a heading |
+| `type-metric` | 30px → 36px | Example numbers |
+| `type-body` | 14px | Body text |
+| `type-small` | 13px | Tables, bullet lists, descriptions inside cards |
+| `type-caption` | 12px | Notes, links, small headings |
+| `type-label` | 11px | English labels (DECIDE, OPERATIONS, etc.) |
 
-新しい大きさが要るときは、直書きせずに `type-*` のクラスを足す。
+When a new size is needed, add a `type-*` class instead of hard-coding.
 
-## APIレイヤー
+## API layer
 
-- Honoのアプリケーション本体は `src/lib/api.ts` に定義
-- `src/pages/api/[...route].ts` はAstroとHonoのブリッジのみ担う
-- 環境変数・バインディングは `c.env` 経由でアクセス（ハードコードしない）
+- Define the Hono application itself in `src/lib/api.ts`
+- `src/pages/api/[...route].ts` only bridges Astro and Hono
+- Access environment variables and bindings via `c.env` (do not hard-code)

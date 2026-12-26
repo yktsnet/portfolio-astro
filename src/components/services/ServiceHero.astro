@@ -13,7 +13,7 @@ const hasDiagram = Astro.slots.has('diagram');
   <a href="/#services" class="inline-flex items-center gap-1.5 font-mono type-caption text-zinc-500 transition-colors duration-200 hover:text-zinc-900 dark:text-poi-muted dark:hover:text-poi-focus">
     <span aria-hidden="true">←</span> Services
   </a>
-  {/* 図を渡されたページでは、説明の横に置いて概念を先に見せる */}
+  {/* On pages given a diagram, place it beside the description to show the concept first */}
   <div class:list={['mt-8 sm:mt-10', hasDiagram && 'md:grid md:grid-cols-2 md:items-center md:gap-12']}>
     <div>
       <p class="flex items-center gap-2 font-mono type-caption tracking-widest text-poi-accent">

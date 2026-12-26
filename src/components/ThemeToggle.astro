@@ -63,8 +63,8 @@
           }
         };
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        // 部品ごとに遷移の長さが違い、そのまま切り替えると色がまだらに変わる。
-        // 部品の遷移は止めて新しい色を一度に確定させ、画面全体のクロスフェード（View Transitions）でなめらかに見せる
+        // Components animate color changes for different durations, so switching as is changes colors unevenly.
+        // Stop component animations to commit the new colors at once, and smooth it with a full-page crossfade (View Transitions)
         const applyDark = (dark: boolean) => {
           root.classList.add('theme-switching');
           root.classList.toggle('dark', dark);
@@ -73,7 +73,7 @@
           root.classList.remove('theme-switching');
         };
         const setDark = (dark: boolean) => {
-          // 対応しないブラウザと、動きを減らす設定では一度に切り替える
+          // Switch at once in unsupported browsers and with reduced motion
           if (!document.startViewTransition || reduceMotion.matches) {
             applyDark(dark);
             return;
@@ -90,11 +90,11 @@
           try {
             localStorage.setItem('theme', dark ? 'dark' : 'light');
           } catch {
-            // 保存できないブラウザでも、このページの中では切り替える
+            // Switch within this page even in browsers that cannot save
           }
         });
 
-        // 自分で選んでいなければ、OS の設定の変更に追従する
+        // Follow OS setting changes unless the user chose a theme
         darkQuery.addEventListener("change", (e) => {
           if (stored() === null) setDark(e.matches);
         });

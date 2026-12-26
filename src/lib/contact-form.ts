@@ -6,10 +6,10 @@ export type ContactBody = {
   cfToken: string;
 };
 
-// form.elements.namedItem() は Element | RadioNodeList | null を返すため、
-// value を持つ具体型に絞り込んでから読む。`form[name]` は使わない
-// （HTMLFormElement 組み込みプロパティ（name/action/method/id/elements 等）と
-// 同名の input が shadow される不具合の原因そのもののため）。
+// form.elements.namedItem() returns Element | RadioNodeList | null, so
+// narrow to a concrete type with value before reading. Do not use `form[name]`
+// (it is the very cause of the bug where inputs named like built-in HTMLFormElement properties
+// (name/action/method/id/elements etc.) are shadowed).
 function getFieldValue(form: HTMLFormElement, name: string): string {
   const el = form.elements.namedItem(name);
   if (

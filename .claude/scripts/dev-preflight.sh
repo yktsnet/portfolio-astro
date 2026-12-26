@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# astro dev を起動する前の確認。止める理由があれば stderr に書いて 1 で終わる。
-# 使い方: dev-preflight.sh <起動するディレクトリ> [--no-remote]
+# Checks before starting astro dev. If there is a reason to stop, write it to stderr and exit 1.
+# Usage: dev-preflight.sh <directory to start in> [--no-remote]
 set -u
 
 dir=${1:-.}
@@ -12,16 +12,16 @@ if [[ ! -f "$dir/package.json" ]]; then
   exit 1
 fi
 
-# Vite は起動したディレクトリの外のファイルを配らない。node_modules を元のチェックアウトへの
-# シンボリックリンクにすると、@fontsource の Fira Code が読めずに別の字形で表示される
+# Vite does not serve files outside the directory it was started in. If node_modules is a symlink
+# to the original checkout, @fontsource Fira Code cannot be read and different glyphs are shown
 if [[ -L "$dir/node_modules" ]]; then
   errors+=("node_modules is a symlink. Fonts under it are blocked by Vite. Run: rm $dir/node_modules && (cd $dir && npm ci)")
 elif [[ ! -d "$dir/node_modules" ]]; then
   errors+=("node_modules is missing. Run: (cd $dir && npm ci)")
 fi
 
-# astro.config.mjs は既定で remote バインディング（KV の SESSION）につなぎに行き、
-# Cloudflare の認証が無いと起動に失敗する
+# astro.config.mjs connects to remote bindings (KV SESSION) by default,
+# and startup fails without Cloudflare authentication
 if [[ "$no_remote" != "--no-remote" && -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
   cfg="${XDG_CONFIG_HOME:-$HOME/.config}/.wrangler/config/default.toml"
   if ! grep -q '^refresh_token' "$cfg" 2>/dev/null; then

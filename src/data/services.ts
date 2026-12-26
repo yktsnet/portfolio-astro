@@ -5,7 +5,7 @@ export type Repo = { name: string; href: string };
 export type Offering = {
   icon: string;
   title: MultilingualText;
-  // トップのカードで名前の下に添える1行
+  // One line shown under the name on the top card
   short: MultilingualText;
   repos: Repo[];
 };
@@ -18,7 +18,7 @@ export type Service = {
   title: MultilingualText;
   summary: MultilingualText;
   offerings: Offering[];
-  // トップのカードに出す、導入先と結果の1行
+  // One line on client and result shown on the top card
   proof?: MultilingualText;
 };
 

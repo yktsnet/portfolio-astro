@@ -1,14 +1,14 @@
 ---
-// スマホで、囲む [data-fold-group] の中の .fold-body をまとめて開閉するボタン。md 以上では出さないので、文言は日本語だけで書く
+// Mobile button that opens/closes all .fold-body in the enclosing [data-fold-group]. Not shown at md and up, so its text is Japanese only
 import LucideIcon from './LucideIcon.astro';
 
 interface Props {
-  // box: 枠付きのボタン、band: カードの中の帯（罫線と余白は呼ぶ側で足す）
+  // box: bordered button, band: strip inside a card (the caller adds rules and spacing)
   variant?: 'box' | 'band';
   class?: string;
 }
 const { variant = 'box', class: className } = Astro.props;
-// slot が無ければ、開閉で言葉を入れ替える既定の文言を出す
+// Without a slot, show the default text that changes between open and closed
 const hasLabel = Astro.slots.has('default');
 ---
 <button
@@ -33,9 +33,9 @@ const hasLabel = Astro.slots.has('default');
 </button>
 
 <script>
-  // ボタンが開く中身より下にあると、開閉のままではブラウザ次第で中身が画面の上へ外れるか、ボタンが指の下から逃げる。
-  // 開いて最初の中身が画面より上にあればそこへ移り、閉じたらボタンを押した位置に戻す。
-  // スクロールアンカリングの有無に左右されないよう、開閉の後の配置から絶対位置を出して scrollTo する
+  // When the button is below the content it opens, toggling alone can, depending on the browser, push the content off the top or move the button away from the finger.
+  // On open, move to the first content if it is above the screen; on close, return to where the button was pressed.
+  // To not depend on scroll anchoring, compute the absolute position from the post-toggle layout and scrollTo
   const headerBottom = () => document.getElementById('main-header')?.getBoundingClientRect().bottom ?? 0;
   const GAP = 12;
 
@@ -47,12 +47,12 @@ const hasLabel = Astro.slots.has('default');
       btn.setAttribute('aria-expanded', String(open));
 
       if (open) {
-        // Fold の見出しごと見せるため、.fold-body ではなくそれを包む Fold の要素を基準にする
+        // Use the Fold element wrapping .fold-body, not .fold-body itself, so the Fold heading is shown too
         const first = group.querySelector('.fold-body')?.parentElement;
         if (!first) return;
         const top = first.getBoundingClientRect().top;
         const viewTop = headerBottom() + GAP;
-        // ボタンより下で開く組（Career など）は、そのままで中身が見える
+        // A set that opens below the button (Career etc.) shows its content as is
         if (top >= viewTop) return;
         const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: window.scrollY + top - viewTop, behavior: smooth ? 'smooth' : 'auto' });

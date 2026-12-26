@@ -2,8 +2,8 @@
 import { getLucideIcon } from '../../lib/lucide';
 import { textWidth } from '../../lib/svg-text';
 
-// レーン見出し（アイコン・担当名・補足）。補足は担当名の右に並べ、
-// maxX までに収まらない言語だけ担当名の下の行へ送る
+// Lane heading (icon, owner name, note). The note sits right of the name;
+// only a language that does not fit within maxX moves it to the line below the name
 interface Props {
   x: number;
   y: number;
@@ -21,7 +21,7 @@ const place = (title: string, sub: string) => {
   const text = `— ${sub}`;
   return subX + textWidth(text, 11.5) <= maxX ? { x: subX, y, text } : { x, y: y + 17, text: sub };
 };
-// en を渡さないときは日本語だけを出す（md 未満でしか出さない図）
+// Without en, output Japanese only (diagrams shown only below md)
 const rows = en === undefined || subEn === undefined
   ? [{ title: ja, sub: place(ja, subJa), cls: undefined }]
   : [{ title: ja, sub: place(ja, subJa), cls: 'lang-ja' }, { title: en, sub: place(en, subEn), cls: 'lang-en' }];

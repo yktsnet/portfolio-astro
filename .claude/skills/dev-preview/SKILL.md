@@ -1,66 +1,66 @@
 ---
 name: dev-preview
-description: 本サイトを手元の開発サーバーで起動し、user が別ペインのブラウザで確かめられるようにする。PR の検証手順でブランチの worktree を開くとき、変更を画面で見せるときに使う。
+description: Start this site on the local dev server so the user can check it in a browser from a separate pane. Use when opening a branch worktree for a PR's verification steps, or when showing a change on screen.
 disable-model-invocation: true
 ---
 
 # dev-preview
 
-開発サーバーを起動して URL を渡すまでを受け持つ。起動前の確認（依存とログイン）は
-`.claude/hooks/check-dev-server.sh` が PreToolUse で行い、通らなければ `astro dev` を止める。
-確認の中身は `.claude/scripts/dev-preflight.sh` にあり、Hook とこの手順の両方がそれを呼ぶ。
+Covers starting the dev server through handing over the URL. The pre-start checks (dependencies and login) are
+done by `.claude/hooks/check-dev-server.sh` at PreToolUse, which blocks `astro dev` if they fail.
+The checks themselves are in `.claude/scripts/dev-preflight.sh`; both the hook and this procedure call it.
 
-## 1. 起動先を決める
+## 1. Decide where to start
 
 ```bash
 git worktree list
 ```
 
-- 検証する PR があれば、そのブランチの worktree を起動先にする
-- main 以外の worktree が1つだけなら、それを使う。複数あって決められないときは user に聞く
-- どれにも当たらなければ元のチェックアウト（main）を使う
+- If there is a PR to verify, start in the worktree of its branch
+- If there is only one worktree other than main, use it. If there are several and you cannot decide, ask the user
+- If none of these apply, use the original checkout (main)
 
-## 2. 起動前に確かめる
+## 2. Check before starting
 
 ```bash
-bash .claude/scripts/dev-preflight.sh <起動先>
+bash .claude/scripts/dev-preflight.sh <dir>
 ```
 
-止まったときは、出力に書かれた対処に従う。Cloudflare のログインは user に頼む。`wrangler` は
-permissions で拒否しているので、Claude は実行しない。
+If it stops, follow the remedy written in the output. Ask the user to do the Cloudflare login. `wrangler` is
+denied by permissions, so Claude does not run it.
 
-`CF_REMOTE_BINDINGS=false` で起動すると、KV（`SESSION`）はローカルに置き換わる。`/api/contact` は、
-ログインの有無にかかわらず、手元では API キー（`TELEGRAM_BOT_TOKEN` など）が無いため動かない。
+Starting with `CF_REMOTE_BINDINGS=false` replaces KV (`SESSION`) with a local one. `/api/contact` does not
+work locally, logged in or not, because there are no API keys (`TELEGRAM_BOT_TOKEN` etc.).
 
-## 3. 起動する
+## 3. Start
 
-ポートは main を 4321、worktree を 4322 から順に割り当てる。使用中かは `ss -tln | grep :<port>` で確かめる。
+Assign port 4321 to main, and ports from 4322 upward to worktrees. Check whether a port is in use with `ss -tln | grep :<port>`.
 
-tmux の中（`$TMUX` が空でない）なら、隣のペインで起動する。`-d` でフォーカスを Claude のペインに残す。
+Inside tmux (`$TMUX` is not empty), start in the adjacent pane. `-d` keeps focus on Claude's pane.
 
 ```bash
-tmux split-window -h -d -P -F '#{pane_id}' -c <起動先> "npx astro dev --port <port>"
+tmux split-window -h -d -P -F '#{pane_id}' -c <dir> "npx astro dev --port <port>"
 ```
 
-出力されたペイン ID を控えておく。サーバーのログはそのペインに流れ、user が Ctrl-C で止められる。
+Note the pane ID that is printed. Server logs flow into that pane, and the user can stop it with Ctrl-C.
 
-tmux の外なら、バックグラウンドで起動する。
+Outside tmux, start it in the background.
 
 ```bash
-cd <起動先> && npx astro dev --background --port <port>
+cd <dir> && npx astro dev --background --port <port>
 ```
 
-## 4. URL を渡す
+## 4. Hand over the URL
 
-`curl -s -o /dev/null -w '%{http_code}' http://localhost:<port>/` が 200 を返すまで待ってから、
-確かめてほしいページの URL を user に渡す。起動先の worktree 名と、`CF_REMOTE_BINDINGS=false` で
-起動したかどうかも添える。
+Wait until `curl -s -o /dev/null -w '%{http_code}' http://localhost:<port>/` returns 200, then
+give the user the URL of the page to check. Also say the name of the worktree it was started in and whether it
+was started with `CF_REMOTE_BINDINGS=false`.
 
-## 5. 止める
+## 5. Stop
 
-user の確認が済んだら止める。worktree を消す前にも止める。
+Stop it once the user has finished checking. Also stop it before removing the worktree.
 
 ```bash
-tmux kill-pane -t <ペイン ID>           # tmux で起動したとき
-cd <起動先> && npx astro dev stop       # --background で起動したとき
+tmux kill-pane -t <pane ID>             # if started in tmux
+cd <dir> && npx astro dev stop          # if started with --background
 ```

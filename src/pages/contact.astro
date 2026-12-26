@@ -29,7 +29,7 @@ const inputClass =
     </p>
   </div>
 
-  {/* 罫線の代わりに TrailGrid で区切る */}
+  {/* Separate with TrailGrid instead of a rule */}
   <TrailGrid variant="divider" class="mt-10 sm:mt-12" />
   <div class="mt-10 grid gap-12 sm:mt-12 md:grid-cols-2 md:items-start">
     <form id="contact-form" class="space-y-5">
@@ -67,7 +67,7 @@ const inputClass =
       <p id="cf-status" role="status" class="type-body hidden"></p>
     </form>
 
-    {/* 何を頼めるかを、フォームの横で確かめられるようにする */}
+    {/* Let visitors check what they can ask for, beside the form */}
     <aside>
       <p class="font-mono type-caption tracking-widest uppercase text-zinc-500 dark:text-poi-muted">Services</p>
       <p class="mt-3 type-body leading-7 text-zinc-700 dark:text-poi-muted">
@@ -105,8 +105,8 @@ const inputClass =
 <script>
   import { buildContactBody } from '../lib/contact-form';
 
-  // CDN スクリプト (challenges.cloudflare.com/turnstile/v0/api.js) が定義するグローバル。
-  // 読み込み前・失敗時は undefined になり得るため呼び出し側で存在チェックする。
+  // Global defined by the CDN script (challenges.cloudflare.com/turnstile/v0/api.js).
+  // It can be undefined before load or on failure, so callers check that it exists.
   declare global {
     interface Window {
       turnstile?: {
@@ -123,7 +123,7 @@ const inputClass =
     network: { ja: 'ネットワークエラーが発生しました。', en: 'A network error occurred.' },
   } satisfies Record<string, Msg>;
 
-  // 送信後に言語を切り替えても表示が追従するよう、ページの文言と同じく日英の span を並べる
+  // Include ja and en spans like the page text, so the display follows a language switch after sending
   const setMsg = (el: HTMLElement, m: Msg) => {
     const ja = document.createElement('span');
     ja.className = 'lang-ja';
@@ -148,15 +148,15 @@ const inputClass =
     const body = buildContactBody(form);
 
     const resetTurnstile = () => {
-      // reset 直後はトークン未発行のため、発行が反映されるまでボタンを再有効化しない
-      // （でないと空トークンのまま再送し、サーバ側の 403 を確実に踏む）。
+      // No token is issued right after reset, so do not re-enable the button until issuance is reflected
+      // (otherwise it resends with an empty token and is sure to hit the server's 403).
       window.turnstile?.reset();
       const widget = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
       if (!widget) {
         btn.disabled = false;
         return;
       }
-      // トークンが出ないまま待ち続けるとボタンが押せなくなるため、10 秒で諦めて戻す
+      // Waiting forever for a token would leave the button unpressable, so give up after 10 seconds and restore it
       const deadline = Date.now() + 10_000;
       const check = setInterval(() => {
         if (widget.value || Date.now() >= deadline) {
