@@ -23,7 +23,11 @@ npx vitest run src/lib/api.test.ts
 
 Pass `npm run typecheck` and `npm run test` before a PR. Write verification that needs running the app in the PR's `## 検証手順` and leave it to the user.
 
-When you change the behavior of the API (`src/lib/api.ts`) or the Contact form (`src/lib/contact-form.ts`), also update the guarantee ledger `docs/guarantees/` (operated per `docs/guarantees/README.md`) and the corresponding tests.
+What the API (inputs and outputs of the `/api/*` routes in `src/lib/api.ts`) and the Contact form (the value `buildContactBody` in `src/lib/contact-form.ts` returns) promise is written as `// Guarantee: <one English sentence>` right before the test that holds it. Page appearance, type checks and data checks are not guarantees.
+
+- Before adding, changing or removing a guarantee, put the English sentence and its Japanese translation in the issue's 保証 section and get the user's approval
+- After editing the comments, regenerate `docs/guarantees.md` with `python3 .claude/scripts/guarantees.py list --write`. Do not edit it by hand
+- Before committing, run `python3 .claude/scripts/guarantees.py changed` and ask the user about any existing guarantee it reports that was not approved
 
 ## Architecture notes
 

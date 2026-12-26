@@ -35,6 +35,8 @@ function makeForm(overrides?: { message?: string; turnstile?: boolean }): HTMLFo
 }
 
 describe('buildContactBody', () => {
+  // Guarantee: buildContactBody(form) returns the values of name, email, phone, and message taken from the input elements of the same names in the form.
+  // Guarantee: buildContactBody(form) returns the cf-turnstile-response value inserted by Turnstile as cfToken.
   it('returns the entered values for all four fields', () => {
     const form = makeForm({ message: 'よろしくお願いします', turnstile: true });
     const body = buildContactBody(form);
@@ -46,6 +48,7 @@ describe('buildContactBody', () => {
     expect(body.cfToken).toBe('dummy-token');
   });
 
+  // Guarantee: buildContactBody(form) takes the value of name from the input element, not from the built-in HTMLFormElement property form.name.
   it('is not shadowed by HTMLFormElement built-in properties (regression for the name field bug)', () => {
     const form = makeForm();
 
@@ -55,6 +58,8 @@ describe('buildContactBody', () => {
     expect(buildContactBody(form).name).toBe('山田太郎');
   });
 
+  // Guarantee: buildContactBody(form) returns an unfilled message as an empty string, not undefined.
+  // Guarantee: buildContactBody(form) returns cfToken as an empty string, not undefined, if there is no cf-turnstile-response element.
   it('returns an empty string, not undefined, when message and cf-turnstile-response are absent', () => {
     const form = makeForm();
     const body = buildContactBody(form);
@@ -67,6 +72,7 @@ describe('buildContactBody', () => {
     expect(JSON.stringify(body)).toContain('"cfToken":""');
   });
 
+  // Guarantee: buildContactBody(form) returns a field among name, email, phone, and message as an empty string if the form has no input element for it.
   it('returns empty strings when the name, email, phone and message elements are missing', () => {
     const form = document.createElement('form');
     document.body.appendChild(form);
