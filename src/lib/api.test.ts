@@ -30,6 +30,7 @@ const envWithWebhook = {
 };
 
 describe('POST /api/contact', () => {
+  // Guarantee: POST /api/contact returns 400 with { error: 'invalid_json' } if the body cannot be read as JSON.
   it('400 for invalid JSON', async () => {
     const res = await app.fetch(
       req('/api/contact', {
@@ -43,17 +44,20 @@ describe('POST /api/contact', () => {
     expect(await res.json()).toMatchObject({ error: 'invalid_json' });
   });
 
+  // Guarantee: POST /api/contact returns 400 if any of name, email, or phone is missing.
   it('400 when required fields missing', async () => {
     const res = await app.fetch(jsonReq('/api/contact', { name: 'Test' }), {});
     expect(res.status).toBe(400);
   });
 
+  // Guarantee: POST /api/contact returns 500 with { error: 'server_config_error' } if TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set.
   it('500 when Telegram config not configured', async () => {
     const res = await app.fetch(jsonReq('/api/contact', validBody), {});
     expect(res.status).toBe(500);
     expect(await res.json()).toMatchObject({ error: 'server_config_error' });
   });
 
+  // Guarantee: POST /api/contact returns 200 with { ok: true } if sending to the Telegram API succeeds.
   it('200 on success', async () => {
     vi.stubGlobal(
       'fetch',
@@ -64,6 +68,7 @@ describe('POST /api/contact', () => {
     expect(await res.json()).toMatchObject({ ok: true });
   });
 
+  // Guarantee: POST /api/contact returns 502 if the Telegram API returns a non-2xx status.
   it('502 when Telegram API fails', async () => {
     vi.stubGlobal(
       'fetch',
@@ -73,6 +78,7 @@ describe('POST /api/contact', () => {
     expect(res.status).toBe(502);
   });
 
+  // Guarantee: POST /api/contact returns 403 if TURNSTILE_SECRET_KEY is set and Turnstile verification of the passed cfToken fails.
   it('403 when Turnstile verification fails', async () => {
     vi.stubGlobal(
       'fetch',
@@ -87,6 +93,8 @@ describe('POST /api/contact', () => {
     expect(res.status).toBe(403);
   });
 
+  // Guarantee: POST /api/contact returns 403 with { error: 'turnstile_failed' } if TURNSTILE_SECRET_KEY is set and cfToken is empty or not specified.
+  // Guarantee: POST /api/contact does not call Turnstile siteverify if cfToken is empty or not specified.
   it('403 when secret is set but cfToken is empty, without calling siteverify', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
     vi.stubGlobal('fetch', fetchMock);
@@ -99,6 +107,7 @@ describe('POST /api/contact', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  // Guarantee: POST /api/contact proceeds without Turnstile verification if TURNSTILE_SECRET_KEY is not set, even when cfToken is not passed.
   it('200 when secret is not set, regardless of cfToken', async () => {
     vi.stubGlobal(
       'fetch',
@@ -108,6 +117,7 @@ describe('POST /api/contact', () => {
     expect(res.status).toBe(200);
   });
 
+  // Guarantee: POST /api/contact proceeds without Turnstile verification if TURNSTILE_SECRET_KEY is not set, even when cfToken is passed.
   it('200 when secret is not set and cfToken is given, without calling siteverify', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
@@ -120,6 +130,7 @@ describe('POST /api/contact', () => {
     expect(urls.some((u) => u.includes('siteverify'))).toBe(false);
   });
 
+  // Guarantee: POST /api/contact returns 400 with { error: 'input_too_long' } if any of name, email, or phone exceeds 200 characters or message exceeds 3000 characters.
   it('400 when an input exceeds its length limit, without calling external APIs', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
@@ -151,6 +162,7 @@ describe('POST /api/contact', () => {
     expect(res.status).toBe(200);
   });
 
+  // Guarantee: POST /api/contact returns 502 with { error: 'turnstile_unavailable' } if TURNSTILE_SECRET_KEY is set and Turnstile siteverify fails with a network exception, a non-2xx response, or a non-JSON response.
   it('502 when Turnstile siteverify is unavailable', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const failures: Array<() => Promise<Response>> = [
