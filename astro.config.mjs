@@ -8,7 +8,7 @@ export default defineConfig({
   output: 'static',
   adapter: cloudflare({
     imageService: 'compile',
-    // PR CI has no Cloudflare credentials. A static-output build does not read remote bindings, so turn them off to pass
+    // PR CI has no Cloudflare credentials. A static-output build does not read remote bindings, so CI turns them off there to let the build pass
     remoteBindings: process.env.CF_REMOTE_BINDINGS !== 'false',
   }),
   vite: {

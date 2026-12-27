@@ -14,7 +14,7 @@ interface Props {
 const { part } = Astro.props;
 type CoverageRow = { area: string; items: StackItem[] };
 
-// These are abstract terms, so pick representative technologies by hand
+// The areas are abstract, so pick representative technologies by hand
 const coverage: CoverageRow[] = [
   {
     area: "Frontend",
@@ -79,7 +79,7 @@ const timeline: LocationGroup[] = [
 ];
 ---
 
-{/* Technical coverage and career timeline. On mobile the two collapsed rows stack, so coverage draws the top rule and timeline draws top and bottom.
+{/* Technical coverage and career timeline. On mobile the two collapsed rows stack, so coverage draws a top rule and timeline draws top and bottom rules.
     There is only one item, so the heading row itself is the toggle button */}
 {part === 'coverage' && (
   <div data-fold-group class="border-t border-zinc-200 py-3.5 md:border-t-0 md:py-0 dark:border-poi-border/60">
@@ -90,7 +90,7 @@ const timeline: LocationGroup[] = [
     <p class="hidden font-mono type-caption tracking-widest uppercase text-zinc-500 md:block dark:text-poi-muted">COVERAGE</p>
     <div class="fold-body">
 
-    {/* Business layer: not listed alongside the 5 areas; shown as a vertical relation, translated down from above (Issue 39) */}
+    {/* Business layer: not a sixth area beside the other 5. Shown above them, translated down into them (Issue 39) */}
     <div class="mt-4 rounded-xl border border-zinc-200 dark:border-poi-border/70 bg-zinc-50/60 dark:bg-white/2 px-4 py-3.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <span class="font-mono type-small font-medium text-zinc-800 dark:text-poi-focus/90">Business</span>
       <span class="type-caption text-zinc-500 dark:text-poi-muted lang-ja">会計・原価から手を付ける順番を決める</span>
@@ -101,7 +101,7 @@ const timeline: LocationGroup[] = [
       <span class="type-body text-zinc-400 dark:text-poi-muted">&darr;</span>
     </div>
 
-    {/* This outer frame and label are the core. Removing them regresses to a plain skill list (Issue 39) */}
+    {/* This outer frame and label are the core. Without them this falls back to a plain skill list (Issue 39) */}
     <div class="relative rounded-xl border border-zinc-300 dark:border-poi-border px-5 pt-4 pb-3 mt-1.5">
       <p class="absolute -top-2.5 left-4 px-2 bg-zinc-50 dark:bg-poi-base type-label tracking-wide text-zinc-500 dark:text-poi-muted">
         <span class="lang-ja">1人で設計・実装・運用</span>

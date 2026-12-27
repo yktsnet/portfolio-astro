@@ -39,7 +39,7 @@ const { sections } = Astro.props;
 
     const update = () => {
       queued = false;
-      // The section just past the header's bottom edge counts as the one being read
+      // A section that has reached just below the header counts as the one being read
       const line = header.offsetHeight + 32;
       // Skip links hidden at this width (mdOnly). A hidden section's top is 0, so it would always count as being read
       const shown = links.map((_, i) => i).filter((i) => links[i].getClientRects().length > 0);
@@ -68,7 +68,7 @@ const { sections } = Astro.props;
 </script>
 
 <style>
-  /* Draw the bottom line with a shadow. A border overlapped 1px by the current-item marker line overflows vertically and shows a scrollbar */
+  /* Draw the bottom line with a shadow. With a border, overlapping the current item's underline onto it by 1px overflows vertically and shows a scrollbar */
   .section-nav {
     box-shadow: inset 0 -1px 0 var(--color-zinc-200);
     scrollbar-width: none;

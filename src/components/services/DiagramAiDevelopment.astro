@@ -3,9 +3,9 @@ import DgText from '../diagram/DgText.astro';
 
 const label = '開発キットで成果物と利用状況をそろえ、それをマネジメントが同じ基準で読んで評価し、評価から育成と採用を決め、育成で決まった次に伸ばす軸に合わせて開発キットから配る図';
 ---
-{/* The point: "management reads the deliverables standardized in development by the same criteria and uses them for evaluation, training, and hiring".
-    Top tier is development, bottom is management; the axes set through training return to the dev kit. Onboarding courses are outside this, so omitted */}
-{/* Mobile version. Shrinking the 440 width makes text about 9px, so keep a separate copy of the same layout packed into width 320.
+{/* The message: "management reads the deliverables standardized in development against the same criteria and uses them for evaluation, growth, and hiring".
+    Top tier is development, bottom is management; the axes to grow next, decided under growth, feed back into the dev kit. Training courses are outside this, so omitted */}
+{/* Mobile version. Scaling down the 440-wide layout shrinks text to about 9px, so keep a separate copy of it packed into width 320.
     The "visualize" label floating above evaluation would hit neighbors when narrow, so it goes inside the box. Below md is Japanese only, so no English */}
 <svg class="dg mx-auto block h-auto w-full max-w-[340px] md:hidden" viewBox="0 0 320 338" role="img" aria-label={label}>
   <defs>
@@ -63,7 +63,7 @@ const label = '開発キットで成果物と利用状況をそろえ、それ�
   <rect class="dg-lane" x="2" y="126" width="436" height="210" rx="10" />
   <DgText x={50} y={145} ja="マネジメント" en="Management" class="dg-small" anchor="start" />
 
-  {/* Arrows across tiers: evaluation reads the standardized deliverables, axes set in training return to the kit */}
+  {/* Arrows across tiers: evaluation reads the standardized deliverables, and the axes decided under growth return to the kit */}
   <path class="dg-line" marker-end="url(#dg-ai-mk)" d="M354 102 V183 H294" />
   <DgText x={346} y={143} ja="同じ基準で読む" en="Same criteria" class="dg-small" anchor="end" />
   <path class="dg-line" marker-end="url(#dg-ai-mk)" d="M30 254 V106" />
@@ -85,7 +85,7 @@ const label = '開発キットで成果物と利用状況をそろえ、それ�
   <DgText x={354} y={78} ja="そろった成果物" en="Aligned output" />
   <DgText x={354} y={93} ja="と利用状況" en="and usage" class="dg-small" />
 
-  {/* Management tier: from evaluation (visualization; the only accent color here), decide training and hiring */}
+  {/* Management tier: from evaluation (visualization; the only accent color here), decide growth and hiring */}
   <DgText x={220} y={145} ja="可視化" en="Make visible" class="dg-small" />
   <rect class="dg-accbox" x="150" y="150" width="140" height="66" rx="8" />
   <g class="dg-acc" transform="translate(209, 156) scale(0.9)">

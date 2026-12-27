@@ -29,7 +29,7 @@ app.post('/api/contact', async (c) => {
     return c.json({ error: 'name, email, phone are required' }, 400);
   }
 
-  // Telegram sendMessage is limited to 4096 characters. Keep it low to allow for growth from HTML escaping
+  // Telegram sendMessage is limited to 4096 characters. Keep the limits well below that because HTML escaping lengthens the text
   if (name.length > 200 || email.length > 200 || phone.length > 200 || message.length > 3000) {
     return c.json({ error: 'input_too_long' }, 400);
   }

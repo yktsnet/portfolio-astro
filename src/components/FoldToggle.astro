@@ -8,7 +8,7 @@ interface Props {
   class?: string;
 }
 const { variant = 'box', class: className } = Astro.props;
-// Without a slot, show the default text that changes between open and closed
+// Without a slot, show the default label, whose wording changes between open and closed
 const hasLabel = Astro.slots.has('default');
 ---
 <button
@@ -33,9 +33,9 @@ const hasLabel = Astro.slots.has('default');
 </button>
 
 <script>
-  // When the button is below the content it opens, toggling alone can, depending on the browser, push the content off the top or move the button away from the finger.
-  // On open, move to the first content if it is above the screen; on close, return to where the button was pressed.
-  // To not depend on scroll anchoring, compute the absolute position from the post-toggle layout and scrollTo
+  // If the button is below the content it opens, toggling alone can push the content off the top or move the button away from the finger, depending on the browser.
+  // On open, scroll to the first content if it is above the screen; on close, put the button back where it was pressed.
+  // To work with or without scroll anchoring, compute the absolute position from the post-toggle layout and use scrollTo
   const headerBottom = () => document.getElementById('main-header')?.getBoundingClientRect().bottom ?? 0;
   const GAP = 12;
 
@@ -52,7 +52,7 @@ const hasLabel = Astro.slots.has('default');
         if (!first) return;
         const top = first.getBoundingClientRect().top;
         const viewTop = headerBottom() + GAP;
-        // A set that opens below the button (Career etc.) shows its content as is
+        // Groups that open below the button (Career etc.) already show their content
         if (top >= viewTop) return;
         const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: window.scrollY + top - viewTop, behavior: smooth ? 'smooth' : 'auto' });

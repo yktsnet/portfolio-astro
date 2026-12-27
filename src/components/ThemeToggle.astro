@@ -63,8 +63,8 @@
           }
         };
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        // Components animate color changes for different durations, so switching as is changes colors unevenly.
-        // Stop component animations to commit the new colors at once, and smooth it with a full-page crossfade (View Transitions)
+        // Components have different transition durations, so a plain switch changes colors unevenly.
+        // Disable their transitions to apply all new colors at once, and smooth the change with a full-page crossfade (View Transitions)
         const applyDark = (dark: boolean) => {
           root.classList.add('theme-switching');
           root.classList.toggle('dark', dark);

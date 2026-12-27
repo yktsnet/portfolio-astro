@@ -1,10 +1,10 @@
 ---
-// A set that shows only the heading on mobile and folds the body. It is opened by the FoldToggle of the enclosing [data-fold-group],
+// A block that shows only its heading on mobile and folds the body. The FoldToggle of the enclosing [data-fold-group] opens it,
 // not item by item ([data-fold-group] in global.css). Stays open at md and up
 interface Props {
   as?: 'h3' | 'p';
   class?: string;
-  // When the heading exists only to indicate the content on mobile and is not needed at md and up
+  // For a heading that only labels the folded content on mobile and is not needed at md and up
   mobileHeadOnly?: boolean;
 }
 const { as: Tag = 'h3', class: className, mobileHeadOnly = false }: Props = Astro.props;

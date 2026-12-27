@@ -2,8 +2,8 @@
 import { getLucideIcon } from '../../lib/lucide';
 import { textWidth } from '../../lib/svg-text';
 
-// Lane heading (icon, owner name, note). The note sits right of the name;
-// only a language that does not fit within maxX moves it to the line below the name
+// Lane heading (icon, owner name, note). The note sits right of the name.
+// In a language where it does not fit within maxX, it moves to the line below the name
 interface Props {
   x: number;
   y: number;

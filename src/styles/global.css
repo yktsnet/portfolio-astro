@@ -75,7 +75,7 @@
 }
 
 /* Set font sizes only with these type-* (hard-coded text-sm etc. are rejected by src/styles/type-scale.test.ts).
-   Line height has a default like Tailwind text-*, and leading-* wins if written. Two-step ones get larger at sm and up */
+   As with Tailwind text-*, each has a default line height that leading-* overrides. Two-size classes get larger at sm and up */
 @utility type-display {
   font-size: var(--text-xl);
   line-height: var(--tw-leading, var(--text-xl--line-height));
@@ -210,7 +210,7 @@ html:not([data-lang="en"]) .lang-en {
 .dg .wf-goto { stroke-dasharray: 4 3; fill: none; }
 .dg .dg-muted-text { fill: var(--dg-muted); font-size: 13px; }
 
-/* Grid drawn with the mouse (TrailGrid.astro). Colors differ between light and dark */
+/* Grid the mouse draws on (TrailGrid.astro). Colors differ between light and dark */
 .trail-grid {
   --trail-line: rgb(228 228 231 / 0.8);
   --trail-gray-1: #d4d4d8;
@@ -229,7 +229,7 @@ html:not([data-lang="en"]) .lang-en {
   --trail-pink: #d482ab;
   --trail-lime: #a6e3a1;
 }
-/* Half of the top and bottom edge lines extends outside the frame, so show it without clipping */
+/* Half of each top and bottom edge line falls outside the frame, so don't clip it */
 .trail-grid-svg { display: block; overflow: visible; }
 .trail-grid-line { fill: none; stroke: var(--trail-line); }
 .trail-grid-pixel {

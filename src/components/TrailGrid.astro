@@ -6,8 +6,8 @@ interface Props {
 }
 const { variant = 'band', class: className } = Astro.props;
 ---
-{/* On a grid of 10px squares, color the cells the mouse passes and erase them soon. There is no mouse below md, so place a few colored cells at fixed spots.
-    Screens below md are narrow and 10px cells stand out, so use finer cells */}
+{/* On a grid of 10px squares, color each cell the mouse passes over and clear it shortly after. There is no mouse below md, so place a few colored cells at fixed spots.
+    10px cells stand out on the narrow screens below md, so use finer cells there */}
 <trail-grid
   aria-hidden="true"
   data-variant={variant}
@@ -18,7 +18,7 @@ const { variant = 'band', class: className } = Astro.props;
   const SVG = 'http://www.w3.org/2000/svg';
   const COLORS = ['var(--trail-teal)', 'var(--trail-pink)', 'var(--trail-blue)', 'var(--trail-lime)', 'rgb(var(--color-accent))'];
   const GRAYS = ['var(--trail-gray-1)', 'var(--trail-gray-2)', 'var(--trail-gray-2)', 'var(--trail-gray-3)'];
-  // Keep color for up to this many newest cells. Older ones turn gray
+  // Only this many of the newest cells keep their color. Older ones turn gray
   const HEAD = 3;
   // Max cells kept at once. Beyond it, erase from the oldest
   const MAX_PIXELS = 48;
@@ -84,10 +84,10 @@ const { variant = 'band', class: className } = Astro.props;
     }
 
     #layout(w: number, h: number) {
-      // Use a column count that divides the width near the cell size, so no partial cells remain at the edge
+      // Divide the width into a whole number of columns close to the cell size, so no partial cell is left at the edge
       const cols = Math.ceil(w / (wide.matches ? CELL_PX : CELL_PX / MOBILE_FINENESS));
       const cell = cols ? w / cols : 0;
-      // Round the row count so it does not exceed the specified height by much
+      // Round the row count to avoid overshooting the given height by much
       const rows = cell ? Math.max(1, Math.round(h / cell)) : 0;
       if (cols === this.#cols && rows === this.#rows && cell === this.#cell) return;
       this.#cols = cols;
@@ -98,7 +98,7 @@ const { variant = 'band', class: className } = Astro.props;
       this.#svg.setAttribute('viewBox', `0 0 ${cols} ${rows}`);
       this.#svg.setAttribute('width', String(w));
       this.#svg.setAttribute('height', String(rows * cell));
-      // Repeating lines with a pattern cuts half their width at tile edges and makes only the outer frame look thick. Draw every line individually for uniform width
+      // Lines repeated with a pattern lose half their width at tile edges, so only the outer frame looks thick. Draw each line individually for uniform width
       // A line centered on a cell boundary straddles 2 pixels and blurs, so shift it inward by half its width
       // Keep line width the same in px regardless of cell size
       const stroke = LINE_PX / cell;
@@ -120,7 +120,7 @@ const { variant = 'band', class: className } = Astro.props;
     }
 
     #paintStatic() {
-      // Within a page, dividers share one arrangement and so do top/bottom bands, so the eye is not distracted
+      // Within a page, all dividers share one arrangement, as do the top and bottom bands, so the eye is not distracted
       const r = seeded(hash(`${LOAD_SEED}#${this.dataset.variant}`));
       // Avoid the left and right edges, which fade and are hard to see
       const [colors, grays] = STATIC[this.dataset.variant === 'divider' ? 'divider' : 'band'];

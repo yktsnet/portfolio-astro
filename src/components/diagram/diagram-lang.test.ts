@@ -2,8 +2,8 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// Diagram parts output Japanese only when en is omitted, without error. Forgetting English in an md-and-up diagram just
-// mixes Japanese into the English view unnoticed, so catch it here. Below-md diagrams are Japanese only (MainLayout), so they must not have English
+// Without en, diagram parts output only Japanese and raise no error. Forgetting English in an md-and-up diagram would just
+// mix Japanese into the English view unnoticed, so catch it here. Below-md diagrams are Japanese only (MainLayout), so they must not have English
 const DIAGRAM_DIRS = ["src/components/services", "src/components/workflow"];
 // DgText, DgNode, DgLane, and the aliases used in DevDiagram
 const PARTS = /<(DgText|N|Lane)\s[\s\S]*?\/>/g;
@@ -47,7 +47,7 @@ describe("diagram languages", () => {
       .flatMap((s) =>
         s.parts.flatMap(({ name, tag }) => {
           const lacks = missingEn(name, tag);
-          return lacks.length ? [`${s.file}: ${lacks.join(",")} missing ${tag.replace(/\s+/g, " ")}`] : [];
+          return lacks.length ? [`${s.file}: missing ${lacks.join(",")} in ${tag.replace(/\s+/g, " ")}`] : [];
         }),
       );
     expect(hits).toEqual([]);

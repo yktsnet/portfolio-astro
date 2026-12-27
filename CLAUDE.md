@@ -18,9 +18,9 @@ npx vitest run src/lib/api.test.ts
 
 ## 検証手段
 
-Pass `npm run typecheck` and `npm run test` before a PR. Write verification that needs running the app in the PR's `## 検証手順` and leave it to the user.
+Pass `npm run typecheck` and `npm run test` before a PR. Put checks that require running the app in the PR's `## 検証手順` and leave them to the user.
 
-What the API (inputs and outputs of the `/api/*` routes in `src/lib/api.ts`) and the Contact form (the value `buildContactBody` in `src/lib/contact-form.ts` returns) promise is written as `// Guarantee: <one English sentence>` right before the test that holds it. Page appearance, type checks and data checks are not guarantees.
+Each promise made by the API (inputs and outputs of the `/api/*` routes in `src/lib/api.ts`) and the Contact form (the value `buildContactBody` in `src/lib/contact-form.ts` returns) is written as `// Guarantee: <one English sentence>` right before the test that holds it. Page appearance, type checks and data checks are not guarantees.
 
 - Before adding, changing or removing a guarantee, put the English sentence and its Japanese translation in the issue's 保証 section and get the user's approval
 - After editing the comments, regenerate `docs/guarantees.md` with `python3 .claude/scripts/guarantees.py list --write`. Do not edit it by hand
@@ -43,13 +43,13 @@ What the API (inputs and outputs of the `/api/*` routes in `src/lib/api.ts`) and
 
 Use Tailwind CSS utility classes. Global styles are in `src/styles/global.css`.
 
-Set body text in `font-sans` (gothic). Limit `font-mono` (monospace) to the site name, English labels, numbers, code, repo names, and text inside diagrams. Diagrams position text by monospace glyph widths, so `.dg` specifies monospace.
+Set body text in `font-sans` (sans-serif). Limit `font-mono` (monospace) to the site name, English labels, numbers, code, repo names, and text inside diagrams. Diagrams position text by monospace glyph widths, so `.dg` specifies monospace.
 
-Use `ui-card` boxes for things that are links and things that hold diagrams. Do not box read-only lists; separate them with lines. A large card containing a diagram or body text is a link as a whole at md and up; on mobile only the 「詳しく見る」 button is a link. On mobile the card exceeds one screen, and if the whole card were a link, touching anywhere on the screen would navigate.
+Use `ui-card` boxes for things that are links and things that hold diagrams. Do not box read-only lists; separate them with lines. At md and up, the whole of a large card containing a diagram or body text is a link; on mobile only the 「詳しく見る」 button is. On mobile the card exceeds one screen, and if the whole card were a link, touching anywhere on the screen would navigate.
 
-On mobile, fold body text with `Fold.astro`. It stays open at md and up. It is opened by one `FoldToggle.astro` button per section or card, which opens everything inside the `data-fold-group` surrounding the button. Do not make items open one by one. Fold the contents (explanations of reasons, step bodies, the other side of a comparison); always show the claims (headings, summaries, numbers, diagrams) and destinations (links to detail pages or repos). Do not decide whether to fold by section length. Links to in-page sections line up under the header when passed to `sections` of `MainLayout`.
+On mobile, fold body text with `Fold.astro`. It stays open at md and up. It is opened by one `FoldToggle.astro` button per section or card, which opens everything inside the `data-fold-group` surrounding the button. Do not make items open one by one. Fold the contents (explanations of reasons, step bodies, the other side of a comparison); always show the claims (headings, summaries, numbers, diagrams) and destinations (links to detail pages or repos). Do not decide whether to fold by section length. Pass links to in-page sections to `sections` of `MainLayout` to line them up under the header.
 
-Set font sizes with `type-*` in `global.css`; do not hard-code them like `text-sm` or `text-[13px]`. `src/styles/type-scale.test.ts` rejects hard-coding. `type-*` decides only size, so write line height, weight, and color separately with `leading-*` and the like.
+Set font sizes with `type-*` in `global.css`; do not hard-code them like `text-sm` or `text-[13px]`. `src/styles/type-scale.test.ts` rejects hard-coding. `type-*` sets only the size, so write line height, weight, and color separately with `leading-*` and the like.
 
 | Class | Size (mobile → sm and up) | Where used |
 |---|---|---|

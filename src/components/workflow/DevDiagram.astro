@@ -20,7 +20,7 @@ const viewBox = {
   verify: '0 0 820 368',
 }[kind];
 
-// Vertical layout for mobile. Shrinking the horizontal one makes text unreadable, and horizontal scrolling hides the whole
+// Vertical layout for mobile. Shrinking the horizontal one makes text unreadable, and with horizontal scrolling you can't see it all at once.
 // Owner order (customer understanding left, implementation right) matches the horizontal one; only the flow runs top to bottom. Boxes are narrow, so text is shortened. Below md is Japanese only, so no English
 const spMk = `${mk}-sp`;
 const spMkAcc = `${mkAcc}-sp`;
@@ -49,8 +49,8 @@ const spViewBox = {
 
   {kind === 'overview' && (
     <>
-      {/* The 3 lines crossing owners have too little room for labels. Match each line style to the look of its destination box,
-          and write what arrives on the 2nd line of that box. Only those boxes have a 2nd line; others stay one line, not crowded */}
+      {/* The 3 lines between owners have too little room for labels. Match each line style to the look of its destination box,
+          and write what arrives on the 2nd line of that box. Only those boxes get a 2nd line; the others keep one line to avoid crowding */}
       <rect class="dg-box" x="2" y="6" width="150" height="398" rx="12" style="fill: none" />
       <Lane x={32} y={30} maxX={144} icon="user-check" ja="顧客理解担当" subJa="現場と試作から決める" />
       <rect class="dg-box" x="196" y="6" width="150" height="398" rx="12" style="fill: none" />
@@ -80,9 +80,9 @@ const spViewBox = {
 
   {kind === 'spec' && (
     <>
-      {/* Color only the final update a human decides and the prototype line into it. Several colored boxes in a narrow width hide which one is key */}
-      {/* Raise the implementation owner, who moves first, by one row, and align where the question passes right to left at the same height.
-          The final update receives from both rows, so make it a full-width box and drop the arrows straight */}
+      {/* Color only the final update, which a human decides, and the prototype line into it. With several colored boxes in a narrow width, the key one gets lost */}
+      {/* Start the implementation owner, who moves first, one row higher, so the question passes from right to left at a single height.
+          Both sides feed the final update, so make it a full-width box and drop the arrows straight down */}
       <N x={74} y={6} w={200} h={54} ja="未確定を含む要件" subJa="回答待ちで止めない" />
       <path class="dg-line" marker-end={spEnd} d="M248 60 V90" />
       <path class="dg-line wf-dashed" marker-end={spEnd} d="M100 60 V176" />
@@ -102,7 +102,7 @@ const spViewBox = {
       {/* Pass the question */}
       <path class="dg-line wf-dashed" marker-end={spEnd} d="M198 269 H152" />
 
-      {/* Merge: update the source of truth and implementation with answers and prototype reactions */}
+      {/* Merge: update the source of truth and implementation with the answers and prototype feedback */}
       <path class="dg-line" marker-end={spEnd} d="M80 388 V434" />
       <DgText x={88} y={422} ja="回答を反映" class="dg-small" anchor="start" />
       <path class="dg-acc wf-strong" marker-end={spEndAcc} d="M268 296 V434" />
@@ -139,7 +139,7 @@ const spViewBox = {
   )}
 </svg>
 
-{/* Horizontal layout for md and up. Scrolls sideways while width is insufficient */}
+{/* Horizontal layout for md and up. Scrolls sideways when the screen is too narrow */}
 <div class="-mx-6 hidden overflow-x-auto px-6 sm:-mx-8 sm:px-8 md:block">
 <svg
   class="dg mx-auto block h-auto w-full min-w-[680px] max-w-[820px]"
@@ -209,7 +209,7 @@ const spViewBox = {
       {/* Starting point */}
       <N x={14} y={154} w={164} h={64} ja="未確定を含む要件" en="Open requirements" subJa="回答待ちで止めない" subEn="Do not block on Q&A" />
 
-      {/* Upper lane frame: customer-understanding owner (on top as the lead of upstream) */}
+      {/* Upper lane frame: customer-understanding owner (on top because this owner leads upstream) */}
       <rect class="dg-box" x="218" y="16" width="420" height="142" rx="12" stroke-dasharray="4 4" style="fill: none" />
       <Lane x={258} y={43} maxX={624} icon="user-check" ja="顧客理解担当" en="Customer Understanding" subJa="並行して照会・回収" subEn="Parallel Q&A" />
 

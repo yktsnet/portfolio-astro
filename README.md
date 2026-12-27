@@ -11,14 +11,14 @@ https://ykts.net
 
 ## Tech Stack
 
-Selected with a focus on balancing flexibility and implementation speed.
+Chosen to balance flexibility and implementation speed.
 
 | Area | Tech | Reason |
 |---|---|---|
-| Framework | Astro | Static output as default while allowing dynamic features to be added later. No major rebuilding needed even if the design direction changes |
+| Framework | Astro | Static output by default, with room to add dynamic features later. A change in design direction doesn't require a major rebuild |
 | Hosting | Cloudflare Pages | CDN edge delivery, Edge Functions, and KV all in one ecosystem |
-| Styling | Tailwind CSS | Speeds up design. Build output is also lightweight |
-| API Layer | Hono | Lightweight router running on Edge Functions |
+| Styling | Tailwind CSS | Speeds up design, and the build output is small |
+| API Layer | Hono | Lightweight router that runs on Edge Functions |
 
 ## Infrastructure
 
@@ -31,8 +31,8 @@ Cloudflare Pages
 
 ## Deploy
 
-Pushing to the main branch triggers automatic build and deployment via GitHub Actions (Cloudflare Pages).  
-Required GitHub Secrets are managed in repository operations documentation (not included in README).
+Pushing to the main branch builds and deploys automatically through GitHub Actions (Cloudflare Pages).  
+The required GitHub Secrets are managed in the repository's operations docs, not in this README.
 
 ## Development
 

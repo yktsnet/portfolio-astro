@@ -123,7 +123,7 @@ const inputClass =
     network: { ja: 'ネットワークエラーが発生しました。', en: 'A network error occurred.' },
   } satisfies Record<string, Msg>;
 
-  // Include ja and en spans like the page text, so the display follows a language switch after sending
+  // Use ja and en spans, as the page text does, so messages follow a language switch made after sending
   const setMsg = (el: HTMLElement, m: Msg) => {
     const ja = document.createElement('span');
     ja.className = 'lang-ja';
@@ -148,15 +148,15 @@ const inputClass =
     const body = buildContactBody(form);
 
     const resetTurnstile = () => {
-      // No token is issued right after reset, so do not re-enable the button until issuance is reflected
-      // (otherwise it resends with an empty token and is sure to hit the server's 403).
+      // There is no token right after reset, so keep the button disabled until the new one appears
+      // (otherwise a resend carries an empty token and always gets the server's 403).
       window.turnstile?.reset();
       const widget = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
       if (!widget) {
         btn.disabled = false;
         return;
       }
-      // Waiting forever for a token would leave the button unpressable, so give up after 10 seconds and restore it
+      // Waiting forever for a token would leave the button disabled, so give up after 10 seconds and re-enable it
       const deadline = Date.now() + 10_000;
       const check = setInterval(() => {
         if (widget.value || Date.now() >= deadline) {

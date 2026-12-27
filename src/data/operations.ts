@@ -67,7 +67,7 @@ export const offeringDetails: OperationsOfferingDetail[] = [
   },
 ];
 
-// Points a business owner compares when choosing how to order. SaaS and dev-company columns describe what they generally tend to be
+// Criteria a business owner compares when choosing whom to order from. The SaaS and dev-company columns describe what is typical of each
 export const options: MultilingualText[] = [
   { ja: 'SaaS', en: 'SaaS' },
   { ja: '開発会社', en: 'Dev firm' },

@@ -7,9 +7,9 @@ export type ContactBody = {
 };
 
 // form.elements.namedItem() returns Element | RadioNodeList | null, so
-// narrow to a concrete type with value before reading. Do not use `form[name]`
-// (it is the very cause of the bug where inputs named like built-in HTMLFormElement properties
-// (name/action/method/id/elements etc.) are shadowed).
+// narrow to a concrete type that has value before reading. Do not use `form[name]`:
+// it causes the bug where built-in HTMLFormElement properties (name/action/method/id/elements etc.)
+// shadow inputs of the same name.
 function getFieldValue(form: HTMLFormElement, name: string): string {
   const el = form.elements.namedItem(name);
   if (

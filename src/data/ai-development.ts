@@ -2,11 +2,11 @@
 import { services } from './services';
 import type { Fit, Metric, OfferingDetail, Step } from '../types';
 
-// Read the repo and study session names of the offerings from the same service values as the top card
+// Read the offerings' repos and study session name from the same service data as the top card
 const s = services.find((x) => x.slug === 'ai-development')!;
 
-// Client figures cannot be published, so list what changed in sentences
-// Where 01 has numbers, put publishable ones (Skills distributed, metrics tallied, axes and levels of evaluation criteria)
+// Client figures cannot be published, so describe what changed in sentences
+// Where 01 shows numbers, show ones we can publish (Skills distributed, metrics tallied, axes and levels of evaluation criteria)
 export const changes: Metric[] = [
   {
     value: { ja: '14', en: '14' },

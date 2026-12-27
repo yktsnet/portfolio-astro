@@ -11,7 +11,7 @@ interface Props {
 const { service: s, reverse = false } = Astro.props;
 ---
 {/* On mobile show the diagram first so the topic is visible before reading the text.
-    At md and up the whole card is a link. On mobile a card exceeds one screen and the whole screen would be a link, so only the button links */}
+    At md and up the whole card is a link. On mobile a card is taller than the screen, so the whole screen would be a link; only the button links */}
 <article class="group relative grid overflow-hidden ui-card transition-colors duration-200 md:hover:border-poi-accent/50 dark:md:hover:border-poi-accent/50 md:grid-cols-2">
   <div class:list={["flex flex-col justify-between p-5 sm:p-9 lg:p-10", reverse && "md:order-2"]}>
     <div>
