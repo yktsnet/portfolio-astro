@@ -183,7 +183,7 @@ export const verdicts: { no: MultilingualText; ac: MultilingualText; evidence: s
   },
 ];
 // Supplement to 04. Left: how roles are split; right: rules enforced mechanically
-export const decisions: { kicker: string; title: MultilingualText; items: { lead: MultilingualText; body: MultilingualText }[] }[] = [
+export const decisions: { kicker: string; title: MultilingualText; items: { lead: MultilingualText; body: MultilingualText }[]; repos?: { label: string; href: string }[] }[] = [
   {
     kicker: 'Agent Architecture',
     title: { ja: '役割ごとにエージェントを分けない', en: 'Do not split agents by role' },
@@ -210,6 +210,10 @@ export const decisions: { kicker: string; title: MultilingualText; items: { lead
         lead: { ja: '秘密情報の混入防止（secret-guard）：', en: 'Prevent secret leaks (secret-guard): ' },
         body: { ja: '.env や鍵の読み書き・git add を settings.json の deny とフックで遮断する。', en: 'Block reading, writing, or staging .env and key files via settings.json deny rules and pre-tool hooks.' },
       },
+    ],
+    repos: [
+      { label: 'sdlc-kit', href: 'https://github.com/yktsnet/sdlc-kit' },
+      { label: 'dotfiles-public', href: 'https://github.com/yktsnet/dotfiles-public' },
     ],
   },
 ];
