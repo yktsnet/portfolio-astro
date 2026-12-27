@@ -44,8 +44,8 @@ export const steps: Step[] = [
     no: '02',
     title: { ja: '現場のやり方を変えずに作る', en: 'Build without changing how people work' },
     done: {
-      ja: 'まず自分の開発で回して確かめたものを単位に切り分けて配った。一度に全部を押しつけず、案件や人に合わせて使える単位から1つずつ入れた。',
-      en: 'I packaged what I had first tested in my own work into separate units. Rather than forcing the whole thing at once, I introduced it one unit at a time to fit each project and person.',
+      ja: 'まず自分の開発環境（dotfiles-public）で回して確かめ、チームでも使えるものを単位に切り分けて配った（sdlc-kit）。一度に全部を押しつけず、案件や人に合わせて使える単位から1つずつ入れた。',
+      en: 'I first ran everything in my own development environment (dotfiles-public), then packaged what a team could use into separate units (sdlc-kit). Rather than forcing the whole thing at once, I introduced it one unit at a time to fit each project and person.',
     },
   },
   {

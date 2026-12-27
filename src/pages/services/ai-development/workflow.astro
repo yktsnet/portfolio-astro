@@ -300,6 +300,7 @@ const sections: SectionLink[] = [
                   </li>
                 ))}
               </ul>
+              {d.repos && <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">{d.repos.map((r) => <RepoLink label={r.label} href={r.href} />)}</p>}
             </Fold>
           </div>
         ))}
