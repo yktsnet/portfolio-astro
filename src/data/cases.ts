@@ -2,11 +2,11 @@ import type { MultilingualText } from "../lib/i18n";
 import type { Metric } from "../types";
 
 export type CaseStudy = {
-  // services.ts slug. Matches the top CASE link target with the detail page example
+  // services.ts slug. Links the top CASE and the detail page example to their service
   service: string;
   lead: MultilingualText;
   action: MultilingualText;
-  // Later spread that is not a number, placed at the end of the numbers
+  // How it spread afterward, which has no number; shown after the numbers
   followUp: MultilingualText;
   metrics: Metric[];
 };

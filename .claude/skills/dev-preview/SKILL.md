@@ -6,11 +6,11 @@ disable-model-invocation: true
 
 # dev-preview
 
-Covers starting the dev server through handing over the URL. The pre-start checks (dependencies and login) are
-done by `.claude/hooks/check-dev-server.sh` at PreToolUse, which blocks `astro dev` if they fail.
+This skill covers everything from starting the dev server to handing over the URL. At PreToolUse,
+`.claude/hooks/check-dev-server.sh` checks dependencies and login, and blocks `astro dev` if the checks fail.
 The checks themselves are in `.claude/scripts/dev-preflight.sh`; both the hook and this procedure call it.
 
-## 1. Decide where to start
+## 1. Choose the directory
 
 ```bash
 git worktree list
@@ -26,8 +26,8 @@ git worktree list
 bash .claude/scripts/dev-preflight.sh <dir>
 ```
 
-If it stops, follow the remedy written in the output. Ask the user to do the Cloudflare login. `wrangler` is
-denied by permissions, so Claude does not run it.
+If it fails, follow the fix given in the output. Ask the user to do the Cloudflare login. Permissions deny
+`wrangler`, so Claude does not run it.
 
 Starting with `CF_REMOTE_BINDINGS=false` replaces KV (`SESSION`) with a local one. `/api/contact` does not
 work locally, logged in or not, because there are no API keys (`TELEGRAM_BOT_TOKEN` etc.).
@@ -42,7 +42,7 @@ Inside tmux (`$TMUX` is not empty), start in the adjacent pane. `-d` keeps focus
 tmux split-window -h -d -P -F '#{pane_id}' -c <dir> "npx astro dev --port <port>"
 ```
 
-Note the pane ID that is printed. Server logs flow into that pane, and the user can stop it with Ctrl-C.
+Note the pane ID it prints. Server logs appear in that pane, and the user can stop the server with Ctrl-C.
 
 Outside tmux, start it in the background.
 
@@ -53,8 +53,8 @@ cd <dir> && npx astro dev --background --port <port>
 ## 4. Hand over the URL
 
 Wait until `curl -s -o /dev/null -w '%{http_code}' http://localhost:<port>/` returns 200, then
-give the user the URL of the page to check. Also say the name of the worktree it was started in and whether it
-was started with `CF_REMOTE_BINDINGS=false`.
+give the user the URL of the page to check. Include the name of the worktree you started it in and whether you
+started it with `CF_REMOTE_BINDINGS=false`.
 
 ## 5. Stop
 

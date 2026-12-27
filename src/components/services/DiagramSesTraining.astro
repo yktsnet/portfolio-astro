@@ -3,7 +3,7 @@ import DgText from '../diagram/DgText.astro';
 
 const label = 'AIの利用を認める客先と認めない客先で社員の経験に差が開き、両方の社員が会社の用意する勉強会に集まる図';
 ---
-{/* The point: "a venue provided by the company makes up the experience gap opened by client policies" */}
+{/* The message: "the company provides a place that closes the experience gap created by client policies" */}
 {/* Mobile version. Only about 260px wide inside the card, so put the two client sites on top and the study session below. Boxes are narrow, so text is shortened. Below md is Japanese only, so no English */}
 <svg class="dg mx-auto block h-auto w-full max-w-[320px] md:hidden" viewBox="0 0 280 250" role="img" aria-label={label}>
   <defs>
@@ -58,7 +58,7 @@ const label = 'AIの利用を認める客先と認めない客先で社員の経
   <DgText x={335} y={150} ja="作る・見せる・教える" en="Build, show, teach" class="dg-small" />
   <DgText x={335} y={170} ja="3か月・全6回" en="3 months, 6 sessions" class="dg-small" />
 
-  {/* Both client sites gather at the same venue */}
+  {/* Staff from both client sites come together in one place */}
   <path class="dg-line" marker-end="url(#dg-ses-mk)" d="M194 79L246 112" />
   <path class="dg-line" marker-end="url(#dg-ses-mk)" d="M194 195L246 162" />
 </svg>

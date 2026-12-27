@@ -3,7 +3,7 @@ import { Image, getImage } from "astro:assets";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { photos, type Photo } from "../../data/photos";
 
-// The body column caps at max-w-5xl (1024px; 960px excluding 32px x 2 side padding). full uses the full width, pair half
+// The body column caps at max-w-5xl (1024px; 960px excluding 32px x 2 side padding). A full photo spans it, each of a pair spans half
 const FULL_SIZES = "(min-width: 1024px) 960px, 100vw";
 const PAIR_SIZES = "(min-width: 1024px) 476px, 50vw";
 const FULL_WIDTHS = [480, 960, 1440, 1920];
@@ -76,7 +76,7 @@ function toRhythmChunks(items: Photo[]): Chunk[] {
   <div>
     {sections.map((section) => (
       <section id={section.id} class="mb-20 scroll-mt-32">
-        <!-- The heading stays while scrolling and shows the current section -->
+        <!-- The heading stays stuck while scrolling and shows the current section -->
         <div class="sticky top-[68px] sm:top-[76px] z-10 flex items-baseline gap-3 bg-zinc-50/90 py-3 mb-3 backdrop-blur dark:bg-poi-base/90">
           <h2 class="type-subheading font-normal text-light-accent dark:text-poi-accent">
             {section.location}

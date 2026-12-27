@@ -88,10 +88,10 @@ const sections: SectionLink[] = [
 ---
 
 <MainLayout title={siteConfig.author} sections={sections}>
-  {/* 1. About: first complete who this person is and why one person can run it all */}
+  {/* 1. About: first establish who this person is and why one person can run it all */}
   <section id="about" class="scroll-mt-32">
     <div class="flex items-center gap-6">
-      {/* The original image is 3:2, cropped square with object-cover. Pass sizes the width that fills the height (1.5x display width) so a sharp resolution is picked */}
+      {/* The original image is 3:2, cropped square with object-cover. Give sizes the width needed to fill the height (1.5x display width) so a sharp resolution is picked */}
       <Image src={profilePhoto} alt="Katsuhiro Yamakawa" widths={[144, 168, 288, 336, 432, 504]} sizes="(min-width: 640px) 168px, 144px" loading="eager" fetchpriority="high" class="h-24 w-24 shrink-0 rounded-full object-cover sm:h-28 sm:w-28" />
       <div>
         <h1 class="type-display font-semibold tracking-tight text-zinc-900 dark:text-poi-focus">Katsuhiro Yamakawa</h1>
@@ -117,7 +117,7 @@ const sections: SectionLink[] = [
       />
     </div>
 
-    {/* Below About is one row: ideas and career on the left, case and skills on the right, with matching column heights.
+    {/* Below About is one block: ideas and career on the left, case and skills on the right, with matching column heights.
         On mobile the order should be principles, case, skills, career, so unwrap the column boxes and reorder with order */}
     {/* Separate with TrailGrid instead of a rule */}
     <TrailGrid variant="divider" class="mt-10 sm:mt-12" />
@@ -175,7 +175,7 @@ const sections: SectionLink[] = [
     </div>
   </section>
 
-  {/* 3. Workflow: own way of working with AI (a third pillar independent of Services) */}
+  {/* 3. Workflow: how I work when developing with AI (a third pillar independent of Services) */}
   <TrailGrid variant="divider" class="mt-20 sm:mt-24" />
   <section id="workflow" class="mt-16 scroll-mt-32 sm:mt-20">
     <SectionHead

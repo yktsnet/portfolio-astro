@@ -182,7 +182,7 @@ export const verdicts: { no: MultilingualText; ac: MultilingualText; evidence: s
     evidence: 'TestResendKeepsAddressHistory',
   },
 ];
-// Supplement to 04. Left: how roles are split; right: rules enforced mechanically
+// The supplement in section 04. Left: how roles are split; right: rules enforced mechanically
 export const decisions: { kicker: string; title: MultilingualText; items: { lead: MultilingualText; body: MultilingualText }[]; repos?: { label: string; href: string }[] }[] = [
   {
     kicker: 'Agent Architecture',

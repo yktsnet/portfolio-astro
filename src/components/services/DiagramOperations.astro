@@ -3,8 +3,8 @@ import DgText from '../diagram/DgText.astro';
 
 const label = '導入の前後で、現場がExcelや紙に入力する流れは変わらず、勤怠の申告だけがICカードに替わり、手作業の転記と集計が裏側の自動処理に置き換わる図';
 ---
-{/* The point: "the flow of the top tier (on-site input) does not change; only the bottom tier (transcription and tallying) is replaced" */}
-{/* Mobile version. Shrinking the 440 width makes text about 9px, so keep a separate narrower layout. Boxes are narrow, so text is shortened. Below md is Japanese only, so no English */}
+{/* The message: "the flow of the top tier (on-site input) does not change; only the bottom tier (transcription and tallying) is replaced" */}
+{/* Mobile version. Scaling down the 440-wide layout shrinks text to about 9px, so keep a separate narrower layout. Boxes are narrow, so text is shortened. Below md is Japanese only, so no English */}
 <svg class="dg mx-auto block h-auto w-full max-w-[340px] md:hidden" viewBox="0 0 300 232" role="img" aria-label={label}>
   <defs>
     <marker id="dg-op-mk-sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="dg-mk" d="M0 1L9 5L0 9z" /></marker>
@@ -50,7 +50,7 @@ const label = '導入の前後で、現場がExcelや紙に入力する流れは
   <DgText x={335} y={22} ja="導入後" en="After" class="dg-small" />
 
   {/* Top tier: on-site input. Match box shapes and positions left and right to show the flow does not change.
-      Paper attendance reporting becomes a single card, so the right box swaps the paper drawing for a card */}
+      A single card replaces reporting attendance on paper, so the right box swaps the paper drawing for a card */}
   <rect class="dg-box" x="20" y="36" width="170" height="88" rx="8" />
   <g class="dg-line" transform="translate(72, 52) scale(0.9)"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M12 3v18" /><path d="M3 9h18" /><path d="M3 15h18" /></g>
   <g class="dg-line" transform="translate(116, 52) scale(0.9)"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M16 13H8" /><path d="M16 17H8" /></g>
@@ -63,7 +63,7 @@ const label = '導入の前後で、現場がExcelや紙に入力する流れは
   <DgText x={335} y={98} ja="Excel・ICカード" en="Excel, cards" />
   <DgText x={335} y={114} ja="現場の入力" en="How staff enter data" class="dg-small" />
 
-  {/* Between the top tiers: the words on the arrow say the workflow is the same before and after */}
+  {/* Between the top-tier boxes: the words on the arrow say the workflow is the same before and after */}
   <path class="dg-line" marker-end="url(#dg-op-mk)" d="M194 80H246" />
   <DgText x={220} y={100} ja="同じ流れ" en="same flow" class="dg-small" />
 
@@ -83,6 +83,6 @@ const label = '導入の前後で、現場がExcelや紙に入力する流れは
   <DgText x={335} y={230} ja="裏側で自動" en="Automated behind it" class="dg-acctext" />
   <DgText x={335} y={250} ja="PDF・検索・給与の集計" en="PDFs, search, payroll" class="dg-small" />
 
-  {/* Between the bottom tiers: an arrow shows the replacement */}
+  {/* Between the bottom-tier boxes: an arrow shows the replacement */}
   <path class="dg-line" marker-end="url(#dg-op-mk)" d="M194 222H246" />
 </svg>

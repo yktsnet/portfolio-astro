@@ -18,7 +18,7 @@ export type Service = {
   title: MultilingualText;
   summary: MultilingualText;
   offerings: Offering[];
-  // One line on client and result shown on the top card
+  // One-line client and result, shown on the top card
   proof?: MultilingualText;
 };
 

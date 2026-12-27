@@ -87,7 +87,7 @@ const sections: SectionLink[] = [
     </div>
   </section>
 
-  {/* 3b. Difference from other ways of ordering: lets a business owner compare with SaaS or a dev company and choose */}
+  {/* 3b. How this differs from other ways of ordering: lets a business owner compare it with SaaS or a dev company and choose */}
   <section id="compare" class="scroll-mt-32 mt-20 sm:mt-24">
     <SectionHead size="heading" kicker="Comparison" title={{ ja: 'SaaS・開発会社との違い', en: 'Compared with SaaS and dev firms' }} />
     <div data-fold-group class="ui-card mt-5 overflow-hidden sm:mt-6">
@@ -97,7 +97,7 @@ const sections: SectionLink[] = [
           <p class:list={['px-5 py-3.5 type-caption font-semibold', i === 2 ? 'text-poi-accent' : 'text-zinc-500 dark:text-poi-muted']}><T text={o} /></p>
         ))}
       </div>
-      {/* On mobile show only our case. SaaS and dev company open via one button covering 4 rows, side by side when open */}
+      {/* On mobile show only our column. One button opens the SaaS and dev company columns for all 4 rows, side by side */}
       <FoldToggle variant="band" class="border-b ui-subpanel px-5 py-3">
         SaaS・開発会社の場合と並べる
       </FoldToggle>
