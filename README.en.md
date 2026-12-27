@@ -47,9 +47,6 @@ npm run typecheck # Type checking
 
 ## Docs
 
-- [`context/conventions.md`](context/conventions.md) — Naming conventions and coding standards
-- [`context/structure.md`](context/structure.md) — Directory structure and routing
-
 ## License
 
 MIT

@@ -47,9 +47,6 @@ npm run typecheck # 型チェック
 
 ## Docs
 
-- [`context/conventions.md`](context/conventions.md) — 命名規則・コーディング規約
-- [`context/structure.md`](context/structure.md) — ディレクトリ構成・ルーティング
-
 ## License
 
 MIT
