@@ -16,6 +16,11 @@ fi
 dir=$(grep -oE -- 'split-window[^;&|]* -c "?[^" ]+' <<<"$cmd" | head -1 | sed -E 's/.* -c "?//')
 [[ -z "$dir" ]] && dir=$(grep -oE '^cd "?[^" &;]+' <<<"$cmd" | head -1 | sed -E 's/^cd "?//')
 [[ -z "$dir" ]] && dir=$cwd
+# No shell has expanded the command text yet
+case "$dir" in
+  "~" | "~/"*) dir="$HOME${dir#\~}" ;;
+  '$HOME'*) dir="$HOME${dir#\$HOME}" ;;
+esac
 [[ "$dir" != /* ]] && dir="$cwd/$dir"
 
 opt=""
