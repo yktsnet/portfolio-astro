@@ -1,4 +1,4 @@
-[🇯🇵 日本語](README.md) | [🇬🇧 English](README.en.md)
+[🇬🇧 English](README.md) | [🇯🇵 日本語](README.ja.md)
 
 # ykts.net
 
@@ -6,43 +6,43 @@
 
 > Find what's worth fixing in the numbers, build it without changing how people already work, and hand it over so the team can keep it running on their own.
 
-個人ポートフォリオ。  
+Personal portfolio.  
 https://ykts.net
 
 ## Tech Stack
 
-柔軟性と実装速度の両立を軸に選定。
+Selected with a focus on balancing flexibility and implementation speed.
 
 | Area | Tech | Reason |
 |---|---|---|
-| Framework | Astro | 静的出力を基本としつつ、後から動的な仕組みを追加できる。設計の方向が変わっても大きく作り直さずに済む |
-| Hosting | Cloudflare Pages | CDNエッジへの配信・Edge Functions・KVがひとつのエコシステムで完結 |
-| Styling | Tailwind CSS | 設計の速度が上がる。ビルド出力も軽い |
-| API Layer | Hono | Edge Functions上で動く軽量ルーター |
+| Framework | Astro | Static output as default while allowing dynamic features to be added later. No major rebuilding needed even if the design direction changes |
+| Hosting | Cloudflare Pages | CDN edge delivery, Edge Functions, and KV all in one ecosystem |
+| Styling | Tailwind CSS | Speeds up design. Build output is also lightweight |
+| API Layer | Hono | Lightweight router running on Edge Functions |
 
 ## Infrastructure
 
 ```
 Cloudflare Pages
-  ├─ 静的出力 (SSG)
+  ├─ Static output (SSG)
   └─ /api/*  ─ Edge Functions (Hono)
                   └─ /api/contact  ─ Telegram + Turnstile
 ```
 
 ## Deploy
 
-main ブランチへの push で GitHub Actions が自動ビルド・デプロイ（Cloudflare Pages）。
-必要な GitHub Secrets はリポジトリ運用ドキュメントで管理する（README には記載しない）。
+Pushing to the main branch triggers automatic build and deployment via GitHub Actions (Cloudflare Pages).  
+Required GitHub Secrets are managed in repository operations documentation (not included in README).
 
 ## Development
 
 ```bash
 npm install
 npm run dev
-npm run build     # 本番ビルド
-npm run preview   # ビルド後のローカル確認
-npm test          # ユニットテスト
-npm run typecheck # 型チェック
+npm run build     # Production build
+npm run preview   # Local check after build
+npm test          # Unit tests
+npm run typecheck # Type checking
 ```
 
 ## Docs
