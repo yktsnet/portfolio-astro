@@ -47,6 +47,8 @@ npm run typecheck # Type checking
 
 ## Docs
 
+- [docs/guarantees.md](docs/guarantees.md): the behavior of the contact API and form that tests guarantee
+
 ## License
 
 MIT

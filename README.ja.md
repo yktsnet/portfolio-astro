@@ -47,6 +47,8 @@ npm run typecheck # 型チェック
 
 ## Docs
 
+- [docs/guarantees.md](docs/guarantees.md)（英語）: お問い合わせの API とフォームについて、テストで保証する振る舞い
+
 ## License
 
 MIT
