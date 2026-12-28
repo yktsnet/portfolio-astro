@@ -52,7 +52,9 @@ const ogImageURL = new URL("/images/og-default.png", siteConfig.url).toString();
       // Below md, no language switching; Japanese only. Diagrams and buttons shown only on mobile are written in Japanese only
       const wideLang = window.matchMedia('(min-width: 48rem)');
       const applyLang = () => {
-        document.documentElement.dataset.lang = wideLang.matches && stored('portfolio_lang') === 'en' ? 'en' : 'ja';
+        const lang = wideLang.matches && stored('portfolio_lang') === 'en' ? 'en' : 'ja';
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang;
       };
       applyLang();
       wideLang.addEventListener('change', applyLang);

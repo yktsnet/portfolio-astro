@@ -16,14 +16,14 @@ https://ykts.net
 | Area | Tech | Reason |
 |---|---|---|
 | Framework | Astro | 静的出力を基本としつつ、後から動的な仕組みを追加できる。設計の方向が変わっても大きく作り直さずに済む |
-| Hosting | Cloudflare Pages | CDNエッジへの配信・Edge Functions・KVがひとつのエコシステムで完結 |
+| Hosting | Cloudflare Workers | CDNエッジへの配信・Edge Functions・KVがひとつのエコシステムで完結 |
 | Styling | Tailwind CSS | 設計の速度が上がる。ビルド出力も軽い |
 | API Layer | Hono | Edge Functions上で動く軽量ルーター |
 
 ## Infrastructure
 
 ```
-Cloudflare Pages
+Cloudflare Workers
   ├─ 静的出力 (SSG)
   └─ /api/*  ─ Edge Functions (Hono)
                   └─ /api/contact  ─ Telegram + Turnstile
@@ -31,7 +31,7 @@ Cloudflare Pages
 
 ## Deploy
 
-main ブランチへの push で GitHub Actions が自動ビルド・デプロイ（Cloudflare Pages）。
+main ブランチへの push で GitHub Actions が自動ビルド・デプロイ（Cloudflare Workers、`wrangler deploy`）。
 必要な GitHub Secrets はリポジトリ運用ドキュメントで管理する（README には記載しない）。
 
 ## Development
