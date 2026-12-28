@@ -17,7 +17,7 @@ function escapeHtml(str: string): string {
 }
 
 app.post('/api/contact', async (c) => {
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   if (!body) return c.json({ error: 'invalid_json' }, 400);
 
   const name = String(body.name || '').trim();
