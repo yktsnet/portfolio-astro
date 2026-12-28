@@ -34,6 +34,7 @@
         button.addEventListener("click", () => {
           const newLang = document.documentElement.dataset.lang === "en" ? "ja" : "en";
           document.documentElement.dataset.lang = newLang;
+          document.documentElement.lang = newLang;
           try {
             localStorage.setItem("portfolio_lang", newLang);
           } catch {

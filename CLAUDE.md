@@ -95,4 +95,4 @@ Both Japanese and English are emitted into the HTML, and CSS (`global.css`) hide
 
 The Hono app is defined in `src/lib/api.ts`, and `src/pages/api/[...route].ts` bridges it.
 `prerender = false` is set because it runs as Edge Functions.
-Access Cloudflare bindings (D1, ASSETS, secrets) only via `c.env`.
+Access Cloudflare bindings (ASSETS, secrets) only via `c.env`.

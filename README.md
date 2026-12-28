@@ -16,14 +16,14 @@ Chosen to balance flexibility and implementation speed.
 | Area | Tech | Reason |
 |---|---|---|
 | Framework | Astro | Static output by default, with room to add dynamic features later. A change in design direction doesn't require a major rebuild |
-| Hosting | Cloudflare Pages | CDN edge delivery, Edge Functions, and KV all in one ecosystem |
+| Hosting | Cloudflare Workers | CDN edge delivery, Edge Functions, and KV all in one ecosystem |
 | Styling | Tailwind CSS | Speeds up design, and the build output is small |
 | API Layer | Hono | Lightweight router that runs on Edge Functions |
 
 ## Infrastructure
 
 ```
-Cloudflare Pages
+Cloudflare Workers
   ├─ Static output (SSG)
   └─ /api/*  ─ Edge Functions (Hono)
                   └─ /api/contact  ─ Telegram + Turnstile
@@ -31,7 +31,7 @@ Cloudflare Pages
 
 ## Deploy
 
-Pushing to the main branch builds and deploys automatically through GitHub Actions (Cloudflare Pages).  
+Pushing to the main branch builds and deploys automatically through GitHub Actions (Cloudflare Workers, `wrangler deploy`).  
 The required GitHub Secrets are managed in the repository's operations docs, not in this README.
 
 ## Development
