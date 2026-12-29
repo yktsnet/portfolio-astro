@@ -180,6 +180,10 @@
 .dg .dg-text { fill: var(--dg-text); font-size: 13px; }
 .dg .dg-small { fill: var(--dg-muted); font-size: 11.5px; }
 .dg .dg-acctext { fill: rgb(var(--color-accent)); font-size: 13px; font-weight: 600; }
+/* Mobile layouts have narrower boxes, so text and lines are lighter to keep space around them */
+.dg-compact :is(.dg-text, .dg-acctext) { font-size: 11.5px; }
+.dg-compact .dg-small { font-size: 10px; }
+.dg-compact :is(.dg-line, .dg-box, .dg-acc, .dg-accbox) { stroke-width: 1.1; }
 
 /* Grid the mouse draws on (TrailGrid.astro). Colors differ between light and dark */
 .trail-grid {
