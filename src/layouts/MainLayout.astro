@@ -49,15 +49,6 @@ const ogImageURL = new URL("/images/og-default.png", siteConfig.url).toString();
       const theme = stored('theme')
         ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.classList.toggle('dark', theme !== 'light');
-      // Below md, no language switching; Japanese only. Diagrams and buttons shown only on mobile are written in Japanese only
-      const wideLang = window.matchMedia('(min-width: 48rem)');
-      const applyLang = () => {
-        const lang = wideLang.matches && stored('portfolio_lang') === 'en' ? 'en' : 'ja';
-        document.documentElement.dataset.lang = lang;
-        document.documentElement.lang = lang;
-      };
-      applyLang();
-      wideLang.addEventListener('change', applyLang);
     </script>
     <style is:inline>
       .site-logo-icon {

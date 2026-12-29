@@ -28,9 +28,12 @@ export default defineConfig({
   redirects: {
     '/about': '/#about',
     // Redirect to the current equivalents so that backlinks to removed pages (Zenn articles etc.) do not break
-    '/impact': '/services/operations/',
-    '/works': '/#services',
+    '/impact': '/#works',
+    '/works': '/#works',
     '/principles': '/#about',
-    '/services/education': '/services/ai-development/',
+    '/services/education': '/#workflow',
+    '/services/operations': '/#works',
+    '/services/ai-development': '/#workflow',
+    '/services/ai-development/workflow': '/#workflow',
   },
 });

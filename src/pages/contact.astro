@@ -1,14 +1,11 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import T from '../components/T.astro';
 import TrailGrid from '../components/TrailGrid.astro';
-import LucideIcon from '../components/LucideIcon.astro';
-import { services } from '../data/services';
 
 const fields = [
-  { id: 'cf-name', name: 'name', type: 'text', autocomplete: 'name', label: { ja: '名前', en: 'Name' } },
-  { id: 'cf-email', name: 'email', type: 'email', autocomplete: 'email', label: { ja: 'メールアドレス', en: 'Email Address' } },
-  { id: 'cf-phone', name: 'phone', type: 'tel', autocomplete: 'tel', label: { ja: '電話番号', en: 'Phone Number' } },
+  { id: 'cf-name', name: 'name', type: 'text', autocomplete: 'name', label: '名前' },
+  { id: 'cf-email', name: 'email', type: 'email', autocomplete: 'email', label: 'メールアドレス' },
+  { id: 'cf-phone', name: 'phone', type: 'tel', autocomplete: 'tel', label: '電話番号' },
 ] as const;
 
 const labelClass = 'mb-1.5 flex items-baseline gap-2 type-small font-semibold text-zinc-800 dark:text-poi-focus/90';
@@ -19,25 +16,22 @@ const inputClass =
   <div class="max-w-3xl">
     <p class="font-mono type-caption tracking-widest uppercase text-zinc-500 dark:text-poi-muted">Contact</p>
     <h1 class="mt-2 type-display font-semibold leading-relaxed tracking-tight text-zinc-900 dark:text-poi-focus">
-      <T text={{ ja: 'いま困っていることを、聞かせてください。', en: 'Tell me what is getting in your way.' }} />
+      いま困っていることを、聞かせてください。
     </h1>
     <p class="mt-5 max-w-2xl type-lead leading-7 text-zinc-600 sm:leading-8 dark:text-poi-muted">
-      <T text={{
-        ja: 'お仕事のご相談・ご依頼はフォームからご連絡ください。初回はどんな課題を抱えているかを聞かせていただければ十分です。',
-        en: 'Please reach out via the form for inquiries or work requests. A brief description of your current challenges is plenty to get started.',
-      }} />
+      お仕事のご相談・ご依頼はフォームからご連絡ください。初回はどんな課題を抱えているかを聞かせていただければ十分です。
     </p>
   </div>
 
   {/* Separate with TrailGrid instead of a rule */}
   <TrailGrid variant="divider" class="mt-10 sm:mt-12" />
-  <div class="mt-10 grid gap-12 sm:mt-12 md:grid-cols-2 md:items-start">
+  <div class="mt-10 max-w-xl sm:mt-12">
     <form id="contact-form" class="space-y-5">
       {fields.map((f) => (
         <div>
           <label for={f.id} class={labelClass}>
-            <T text={f.label} />
-            <span class="type-label font-normal text-zinc-500 dark:text-poi-muted"><span class="lang-ja">必須</span><span class="lang-en">required</span></span>
+            {f.label}
+            <span class="type-label font-normal text-zinc-500 dark:text-poi-muted">必須</span>
           </label>
           <input type={f.type} id={f.id} name={f.name} autocomplete={f.autocomplete} required class={inputClass} />
         </div>
@@ -45,7 +39,7 @@ const inputClass =
 
       <div>
         <label for="cf-message" class={labelClass}>
-          <T text={{ ja: 'メッセージ', en: 'Message' }} />
+          メッセージ
         </label>
         <textarea id="cf-message" name="message" rows="5" class:list={[inputClass, 'resize-y']}></textarea>
       </div>
@@ -61,42 +55,11 @@ const inputClass =
         type="submit"
         class="inline-flex items-center gap-1.5 rounded-md border border-poi-accent/45 bg-poi-accent/10 px-5 py-2.5 type-body font-semibold text-poi-accent transition-colors hover:bg-poi-accent/20 focus-visible:underline outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
       >
-        <T text={{ ja: '送信', en: 'Send Message' }} />
+        送信
       </button>
 
       <p id="cf-status" role="status" class="type-body hidden"></p>
     </form>
-
-    {/* Let visitors check what they can ask for, beside the form */}
-    <aside>
-      <p class="font-mono type-caption tracking-widest uppercase text-zinc-500 dark:text-poi-muted">Services</p>
-      <p class="mt-3 type-body leading-7 text-zinc-700 dark:text-poi-muted">
-        <T text={{
-          ja: '受けている仕事は次の2つです。どちらに近いか分からない段階でも構いません。',
-          en: 'These are the two areas of work I take on. It is fine if you are not yet sure which one fits.',
-        }} />
-      </p>
-      <ul class="mt-4 space-y-3">
-        {services.map((sv) => (
-          <li>
-            <a href={`/services/${sv.slug}/`} class="group block ui-card p-5 transition-colors duration-200 hover:border-poi-accent/50 dark:hover:border-poi-accent/50">
-              <span class="flex items-center gap-2 font-mono type-label text-zinc-500 dark:text-poi-muted">
-                <LucideIcon name={sv.icon} />
-                <span>{sv.no}</span>
-                <span class="tracking-widest">{sv.kicker}</span>
-              </span>
-              <span class="mt-2 flex items-center justify-between gap-3 type-subheading font-semibold text-zinc-900 transition-colors group-hover:text-poi-accent dark:text-poi-focus">
-                <T text={sv.title} />
-                <LucideIcon name="arrow-right" class="h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-poi-accent dark:text-poi-muted" />
-              </span>
-              <span class="mt-1.5 block type-small leading-6 text-zinc-600 dark:text-poi-muted">
-                {sv.offerings.map((o, i) => <>{i > 0 && ' / '}<T text={o.title} /></>)}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </aside>
   </div>
 </MainLayout>
 
@@ -115,23 +78,11 @@ const inputClass =
     }
   }
 
-  type Msg = { ja: string; en: string };
   const MSG = {
-    sending: { ja: '送信中…', en: 'Sending…' },
-    sent: { ja: 'ありがとうございます。メッセージを送信しました。', en: 'Thank you. Your message has been sent.' },
-    failed: { ja: '送信に失敗しました。再度お試しください。', en: 'Sending failed. Please try again.' },
-    network: { ja: 'ネットワークエラーが発生しました。', en: 'A network error occurred.' },
-  } satisfies Record<string, Msg>;
-
-  // Use ja and en spans, as the page text does, so messages follow a language switch made after sending
-  const setMsg = (el: HTMLElement, m: Msg) => {
-    const ja = document.createElement('span');
-    ja.className = 'lang-ja';
-    ja.textContent = m.ja;
-    const en = document.createElement('span');
-    en.className = 'lang-en';
-    en.textContent = m.en;
-    el.replaceChildren(ja, en);
+    sending: '送信中…',
+    sent: 'ありがとうございます。メッセージを送信しました。',
+    failed: '送信に失敗しました。再度お試しください。',
+    network: 'ネットワークエラーが発生しました。',
   };
 
   document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
@@ -142,7 +93,7 @@ const inputClass =
     const btnLabel = btn.innerHTML;
 
     btn.disabled = true;
-    setMsg(btn, MSG.sending);
+    btn.textContent = MSG.sending;
     status.classList.add('hidden');
 
     const body = buildContactBody(form);
@@ -176,7 +127,7 @@ const inputClass =
 
       status.classList.remove('hidden');
       if (data.ok) {
-        setMsg(status, MSG.sent);
+        status.textContent = MSG.sent;
         status.className = 'type-body text-green-600 dark:text-green-400';
         form.reset();
         btn.innerHTML = btnLabel;
@@ -184,13 +135,13 @@ const inputClass =
         return;
       }
 
-      setMsg(status, MSG.failed);
+      status.textContent = MSG.failed;
       status.className = 'type-body text-red-500';
       btn.innerHTML = btnLabel;
       resetTurnstile();
     } catch {
       status.classList.remove('hidden');
-      setMsg(status, MSG.network);
+      status.textContent = MSG.network;
       status.className = 'type-body text-red-500';
       btn.innerHTML = btnLabel;
       resetTurnstile();

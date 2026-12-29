@@ -1,15 +1,8 @@
 ---
 // A block that shows only its heading on mobile and folds the body. The FoldToggle of the enclosing [data-fold-group] opens it,
 // not item by item ([data-fold-group] in global.css). Stays open at md and up
-interface Props {
-  as?: 'h3' | 'p';
-  class?: string;
-  // For a heading that only labels the folded content on mobile and is not needed at md and up
-  mobileHeadOnly?: boolean;
-}
-const { as: Tag = 'h3', class: className, mobileHeadOnly = false }: Props = Astro.props;
 ---
-<div class={className}>
-  {Astro.slots.has('head') && <Tag class:list={['block w-full text-left', mobileHeadOnly && 'md:hidden']}><slot name="head" /></Tag>}
+<div>
+  {Astro.slots.has('head') && <h3 class="block w-full text-left"><slot name="head" /></h3>}
   <div class="fold-body"><slot /></div>
 </div>
