@@ -43,9 +43,9 @@ Each promise made by the API (inputs and outputs of the `/api/*` routes in `src/
 
 Use Tailwind CSS utility classes. Global styles are in `src/styles/global.css`.
 
-Set body text in `font-sans` (sans-serif). Limit `font-mono` (monospace) to the site name, English labels, numbers, code, and repo names.
+Set body text in `font-sans` (sans-serif). Limit `font-mono` (monospace) to the site name, English labels, numbers, code, repo names, and text inside diagrams.
 
-Do not box read-only lists; separate them with lines.
+Use `ui-card` boxes for blocks that hold a diagram. Do not box read-only lists; separate them with lines. In Works and Workflow, each diagram shows one point and the section heading says why; leave details to the linked repository or article.
 
 In the About section, fold body text on mobile with `Fold.astro`. It stays open at md and up. It is opened by one `FoldToggle.astro` button per block, which opens everything inside the `data-fold-group` surrounding the button. Do not make items open one by one. Fold the contents (explanations of reasons); always show the claims (headings, summaries, numbers) and destinations (links to repos or articles). Do not decide whether to fold by section length. Do not fold the Works and Workflow sections. Pass links to in-page sections to `sections` of `MainLayout` to line them up under the header.
 
@@ -54,7 +54,7 @@ Set font sizes with `type-*` in `global.css`; do not hard-code them like `text-s
 | Class | Size (mobile → sm and up) | Where used |
 |---|---|---|
 | `type-display` | 20px → 24px | Page heading (h1), top page section headings, site name |
-| `type-heading` | 18px → 20px | Case numbers |
+| `type-heading` | 18px → 20px | Case numbers, Works card heading |
 | `type-subheading` | 15px → 16px | Item headings (h3), photo country names |
 | `type-lead` | 14px → 15px | Intro text right under a heading |
 | `type-body` | 14px | Body text |
@@ -68,7 +68,7 @@ When a new size is needed, add a `type-*` class instead of hard-coding.
 
 ### Page rendering and data flow
 
-The site is one top page plus `/photos/` and `/contact/`. The About, Works, and Workflow sections are written directly in `src/pages/index.astro`. The CASE block's text and numbers are in `src/data/cases.ts`, Zenn links in `src/data/articles.ts`, and the timeline and technical coverage in `src/components/Career.astro`.
+The site is one top page plus `/photos/` and `/contact/`. The About, Works, and Workflow sections are written directly in `src/pages/index.astro`. The diagrams are SVG in `src/components/DiagramOperations.astro` and `src/components/WorkflowDiagram.astro`, styled by `.dg` in `global.css`. The CASE block's text and numbers are in `src/data/cases.ts`, Zenn links in `src/data/articles.ts`, and the timeline and technical coverage in `src/components/Career.astro`.
 
 `redirects` in `astro.config.mjs` sends the URLs of removed pages to the matching section of the top page. Keep them, because articles link to those URLs.
 
@@ -76,7 +76,7 @@ The text is Japanese only. English is limited to short labels.
 
 ### Icon system
 
-**Lucide icons** (arrows and link marks):
+**Lucide icons** (section icons, arrows, link marks):
 - A custom subset with SVG paths listed by hand in `src/lib/lucide.ts`
 - To use a new icon, add an entry to that file (do not use the npm package)
 

@@ -9,13 +9,13 @@ interface Props {
 }
 const { label, href, icon = 'github' } = Astro.props;
 const brand = getBrandIcon(icon);
-const iconClass = 'h-3.5 w-3.5 shrink-0 opacity-70 transition-opacity duration-200 group-hover:opacity-100';
+const iconClass = 'h-3.5 w-3.5 shrink-0';
 ---
 <a
   href={href}
   target="_blank"
   rel="noopener noreferrer"
-  class="group inline-flex items-center gap-1.5 font-mono type-caption text-zinc-500 transition-colors duration-200 hover:text-zinc-900 dark:text-poi-muted dark:hover:text-poi-focus"
+  class="inline-flex items-center gap-1.5 font-mono type-small font-medium text-poi-accent hover:underline focus-visible:underline outline-hidden"
 >
   {brand ? (
     <svg class={iconClass} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={brand.path} /></svg>
@@ -23,5 +23,5 @@ const iconClass = 'h-3.5 w-3.5 shrink-0 opacity-70 transition-opacity duration-2
     <LucideIcon name={icon} class={iconClass} />
   )}
   {label}
-  <LucideIcon name="external-link" class="h-3 w-3 shrink-0 opacity-70 transition-opacity duration-200 group-hover:opacity-100" />
+  <LucideIcon name="external-link" class="h-3 w-3 shrink-0" />
 </a>
