@@ -1,9 +1,8 @@
 ---
 import FoldToggle from './FoldToggle.astro';
 import { getBrandIcon } from '../lib/brand-icons';
-import type { MultilingualText } from '../lib/i18n';
 
-type TimelineEntry = { year: string; label: MultilingualText };
+type TimelineEntry = { year: string; label: string };
 type LocationGroup = { location: string; items: TimelineEntry[] };
 type StackItem = { name: string; brand: string | null };
 
@@ -63,17 +62,17 @@ const timeline: LocationGroup[] = [
   {
     location: "Management",
     items: [
-      { year: "2013", label: { ja: "学習塾 開業", en: "Founded Tutoring School" } },
-      { year: "2019", label: { ja: "合同会社 設立", en: "Established LLC" } },
-      { year: "2024", label: { ja: "合同会社 清算", en: "Liquidated LLC" } },
-      { year: "2025", label: { ja: "学習塾 閉業", en: "Closed Tutoring School" } },
+      { year: "2013", label: "学習塾 開業" },
+      { year: "2019", label: "合同会社 設立" },
+      { year: "2024", label: "合同会社 清算" },
+      { year: "2025", label: "学習塾 閉業" },
     ],
   },
   {
     location: "Engineering",
     items: [
-      { year: "2025", label: { ja: "個人開発", en: "Solo Dev" } },
-      { year: "2026〜", label: { ja: "受託開発企業", en: "Contract Dev Firm" } },
+      { year: "2025", label: "個人開発" },
+      { year: "2026〜", label: "受託開発企業" },
     ],
   },
 ];
@@ -93,8 +92,7 @@ const timeline: LocationGroup[] = [
     {/* Business layer: not a sixth area beside the other 5. Shown above them, translated down into them (Issue 39) */}
     <div class="mt-4 rounded-xl border border-zinc-200 dark:border-poi-border/70 bg-zinc-50/60 dark:bg-white/2 px-4 py-3.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <span class="font-mono type-small font-medium text-zinc-800 dark:text-poi-focus/90">Business</span>
-      <span class="type-caption text-zinc-500 dark:text-poi-muted lang-ja">会計・原価から手を付ける順番を決める</span>
-      <span class="type-caption text-zinc-500 dark:text-poi-muted lang-en">Setting priorities from accounting and cost structure</span>
+      <span class="type-caption text-zinc-500 dark:text-poi-muted">会計・原価から手を付ける順番を決める</span>
     </div>
 
     <div class="flex justify-center pt-1.5 pb-2.5" aria-hidden="true">
@@ -104,8 +102,7 @@ const timeline: LocationGroup[] = [
     {/* This outer frame and label are the core. Without them this falls back to a plain skill list (Issue 39) */}
     <div class="relative rounded-xl border border-zinc-300 dark:border-poi-border px-5 pt-4 pb-3 mt-1.5">
       <p class="absolute -top-2.5 left-4 px-2 bg-zinc-50 dark:bg-poi-base type-label tracking-wide text-zinc-500 dark:text-poi-muted">
-        <span class="lang-ja">1人で設計・実装・運用</span>
-        <span class="lang-en">Solo Design, Dev &amp; Ops</span>
+        1人で設計・実装・運用
       </p>
       <table class="w-full mt-1 type-small">
         <tbody>
@@ -166,8 +163,7 @@ const timeline: LocationGroup[] = [
                 </div>
                 <div class:list={["pl-4 flex-1 flex items-baseline gap-4 type-small", idx < items.length - 1 ? "pb-3.5" : "pb-0"]}>
                   <span class="font-mono type-caption text-zinc-500 w-11 shrink-0 tabular-nums">{year}</span>
-                  <span class="text-zinc-600 dark:text-poi-muted lang-ja">{label.ja}</span>
-                  <span class="text-zinc-600 dark:text-poi-muted lang-en">{label.en}</span>
+                  <span class="text-zinc-600 dark:text-poi-muted">{label}</span>
                 </div>
               </div>
             ))}

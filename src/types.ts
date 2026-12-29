@@ -1,5 +1,3 @@
-import type { MultilingualText } from "./lib/i18n";
-
 export interface SiteConfig {
   author: string;
   description: string;
@@ -9,19 +7,7 @@ export interface SiteConfig {
   url: string;
 }
 
-// Links to in-page sections shown under the header. mdOnly marks sections hidden entirely below md
-export type SectionLink = { id: string; label: string | MultilingualText; mdOnly?: boolean };
+// Links to in-page sections shown under the header.
+export type SectionLink = { id: string; label: string };
 
-export type Link = { label: MultilingualText; href: string; icon?: string };
-
-// Shared by service detail pages and the parts that draw their sections
-export type Metric = { value: MultilingualText; unit: MultilingualText; label: MultilingualText };
-// Headings use the same words as the top PRINCIPLES; bodies say only what was actually done for that service
-export type Step = { no: string; title: MultilingualText; done: MultilingualText };
-export type Fit = { text: MultilingualText; reason?: MultilingualText };
-export type OfferingDetail = {
-  line: MultilingualText;
-  before: MultilingualText[];
-  after: MultilingualText[];
-  decisions: { title: MultilingualText; body: MultilingualText }[];
-};
+export type Link = { label: string; href: string; icon?: string };

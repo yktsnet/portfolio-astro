@@ -1,6 +1,5 @@
 ---
 // List links to in-page sections under the header and mark the section being read
-import T from './T.astro';
 import type { SectionLink } from '../types';
 
 interface Props {
@@ -15,13 +14,13 @@ const { sections } = Astro.props;
 >
   <ol class="flex gap-5 whitespace-nowrap sm:gap-8">
     {sections.map((s) => (
-      <li class:list={[s.mdOnly && 'hidden md:block']}>
+      <li>
         <a
           href={`#${s.id}`}
           data-section-link={s.id}
           class="block border-b-2 border-transparent py-2.5 font-mono type-caption text-zinc-500 transition-colors duration-200 hover:text-zinc-900 aria-[current=true]:border-poi-accent aria-[current=true]:text-zinc-900 dark:text-poi-muted dark:hover:text-poi-focus dark:aria-[current=true]:text-poi-focus"
         >
-          {typeof s.label === 'string' ? s.label : <T text={s.label} />}
+          {s.label}
         </a>
       </li>
     ))}
@@ -41,16 +40,12 @@ const { sections } = Astro.props;
       queued = false;
       // A section that has reached just below the header counts as the one being read
       const line = header.offsetHeight + 32;
-      // Skip links hidden at this width (mdOnly). A hidden section's top is 0, so it would always count as being read
-      const shown = links.map((_, i) => i).filter((i) => links[i].getClientRects().length > 0);
-      if (shown.length === 0) return;
-      let next = shown[0];
-      shown.forEach((i) => {
-        const t = targets[i];
+      let next = 0;
+      targets.forEach((t, i) => {
         if (t && t.getBoundingClientRect().top <= line) next = i;
       });
       // If the last section is short its top never reaches the line, so at the page end select the last section
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) next = shown[shown.length - 1];
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) next = links.length - 1;
       if (next === current) return;
       current = next;
       links.forEach((l, i) => (i === next ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));

@@ -1,6 +1,5 @@
 ---
-import T from './T.astro';
-import LucideIcon from './LucideIcon.astro';
+import RepoLink from './RepoLink.astro';
 import type { CaseStudy } from '../data/cases';
 
 interface Props {
@@ -17,30 +16,27 @@ const label = 'mt-1 text-balance [word-break:auto-phrase] type-caption leading-5
     Do not box the whole block; put only the numbers and what came after on panels of the same size */}
 <div>
   <p class="font-mono type-caption tracking-widest uppercase text-zinc-500 dark:text-poi-muted">CASE</p>
-  <p class="mt-4 type-subheading font-semibold leading-relaxed text-zinc-900 dark:text-poi-focus"><T text={c.lead} /></p>
-  <p class="mt-2 type-body leading-7 text-zinc-700 dark:text-poi-muted"><T text={c.action} /></p>
+  <p class="mt-4 type-subheading font-semibold leading-relaxed text-zinc-900 dark:text-poi-focus">{c.lead}</p>
+  <p class="mt-2 type-body leading-7 text-zinc-700 dark:text-poi-muted">{c.action}</p>
 
   <dl class="mt-4 grid grid-cols-2 gap-2">
     {c.metrics.map((m) => (
       <div class={tile}>
         <dt class:list={[head, 'font-mono type-heading font-medium text-poi-accent']}>
-          <span><T text={m.value} /><span class="ml-1.5 type-caption font-normal text-zinc-500 dark:text-poi-muted"><T text={m.unit} /></span></span>
+          <span>{m.value}<span class="ml-1.5 type-caption font-normal text-zinc-500 dark:text-poi-muted">{m.unit}</span></span>
         </dt>
-        <dd class={label}><T text={m.label} /></dd>
+        <dd class={label}>{m.label}</dd>
       </div>
     ))}
     <div class={tile}>
       <dt class:list={[head, 'pb-0.5 type-small font-medium text-zinc-800 dark:text-poi-text']}>
-        <span class="lang-ja">その後の発展</span><span class="lang-en">What followed</span>
+        その後の発展
       </dt>
-      <dd class={label}><T text={c.followUp} /></dd>
+      <dd class={label}>{c.followUp}</dd>
     </div>
   </dl>
 
   <div class="mt-4">
-    <a href={`/services/${c.service}/#case`} class="group inline-flex items-center gap-1.5 font-mono type-caption text-poi-accent hover:underline focus-visible:underline outline-hidden">
-      <span class="lang-ja">導入例を詳しく見る</span><span class="lang-en">Read the case</span>
-      <LucideIcon name="arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-    </a>
+    <RepoLink {...c.article} />
   </div>
 </div>

@@ -1,32 +1,21 @@
 ---
-import T from './T.astro';
-import type { MultilingualText } from '../lib/i18n';
-
 interface Props {
   kicker: string;
-  title: MultilingualText;
-  lead?: MultilingualText;
-  size?: 'display' | 'heading';
+  title: string;
+  lead?: string;
 }
-const { kicker, title, lead, size = 'display' } = Astro.props;
+const { kicker, title, lead } = Astro.props;
 // Apply the heading line break only at sm and up. On mobile let it wrap to the width
 const lines = (s: string) => s.split('\n');
 ---
 <div class="max-w-3xl">
   <p class="font-mono type-caption tracking-widest uppercase text-zinc-500 dark:text-poi-muted">{kicker}</p>
-  <h2 class:list={[
-    "mt-2 font-semibold leading-relaxed tracking-tight text-zinc-900 dark:text-poi-focus",
-    size === 'heading' ? 'type-heading' : 'type-display',
-  ]}>
-    <span class="lang-ja">{lines(title.ja).map((l, i) => <>{i > 0 && <br class="max-sm:hidden" />}{l}</>)}</span>
-    <span class="lang-en">{lines(title.en).map((l, i) => <>{i > 0 && <>{' '}<br class="max-sm:hidden" /></>}{l}</>)}</span>
+  <h2 class="mt-2 type-display font-semibold leading-relaxed tracking-tight text-zinc-900 dark:text-poi-focus">
+    {lines(title).map((l, i) => <>{i > 0 && <br class="max-sm:hidden" />}{l}</>)}
   </h2>
   {lead && (
-    <p class:list={[
-      "max-w-2xl leading-7 text-zinc-600 dark:text-poi-muted",
-      size === 'heading' ? 'mt-3 type-body' : 'mt-5 type-lead sm:leading-8',
-    ]}>
-      <T text={lead} />
+    <p class="mt-5 max-w-2xl type-lead leading-7 text-zinc-600 sm:leading-8 dark:text-poi-muted">
+      {lead}
     </p>
   )}
 </div>
