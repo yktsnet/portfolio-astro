@@ -5,7 +5,7 @@ import { getLucideIcon } from '../lib/lucide';
 
 type Node = { x: number; y: number; w: number; h: number; text: string; sub?: string; kind?: 'human' | 'dashed' };
 type Arrow = { d: string; kind?: 'main' | 'dashed' };
-type Lane = { x: number; y: number; w: number; h: number; tx: number; ty: number; icon: string; title: string; sub: string; subBelow?: boolean };
+type Lane = { frame?: { x: number; y: number; w: number; h: number }; tx: number; ty: number; icon: string; title: string; sub: string; subBelow?: boolean };
 type Label = { x: number; y: number; text: string; main?: boolean; anchor?: 'start' | 'middle' };
 type Layout = { name: string; class: string; viewBox: string; lanes: Lane[]; nodes: Node[]; arrows: Arrow[]; labels: Label[] };
 
@@ -15,8 +15,8 @@ const layouts: Layout[] = [
     class: 'mx-auto hidden w-full max-w-[820px] md:block',
     viewBox: '0 0 820 420',
     lanes: [
-      { x: 14, y: 14, w: 320, h: 392, tx: 64, ty: 43, icon: 'user-check', title: '顧客理解', sub: '何を作るかを決める' },
-      { x: 486, y: 14, w: 320, h: 392, tx: 536, ty: 43, icon: 'user-round-pen', title: '実装', sub: 'AIと作り、確かめる' },
+      { frame: { x: 14, y: 14, w: 320, h: 392 }, tx: 64, ty: 43, icon: 'user-check', title: '顧客理解', sub: '何を作るかを決める' },
+      { frame: { x: 486, y: 14, w: 320, h: 392 }, tx: 536, ty: 43, icon: 'user-round-pen', title: '実装', sub: 'AIと作り、確かめる' },
     ],
     nodes: [
       { x: 64, y: 82, w: 220, h: 44, text: '利用者の現場' },
@@ -47,34 +47,35 @@ const layouts: Layout[] = [
     ],
   },
   {
-    // Shrinking the wide layout makes text unreadable on mobile, so keep an upright one
+    // Shrinking the wide layout makes text unreadable on mobile, so keep an upright one.
+    // It has no lane frames or notes in the boxes; the text under the diagram covers them
     name: 'tall',
-    class: '-mx-3 w-[calc(100%+1.5rem)] max-w-none sm:mx-auto sm:max-w-[348px] md:hidden',
-    viewBox: '0 0 348 410',
+    class: 'dg-compact mx-auto w-full max-w-[340px] md:hidden',
+    viewBox: '0 0 300 270',
     lanes: [
-      { x: 2, y: 6, w: 150, h: 398, tx: 32, ty: 30, icon: 'user-check', title: '顧客理解', sub: '何を作るかを決める', subBelow: true },
-      { x: 196, y: 6, w: 150, h: 398, tx: 226, ty: 30, icon: 'user-round-pen', title: '実装', sub: 'AIと作り、確かめる', subBelow: true },
+      { tx: 23, ty: 14, icon: 'user-check', title: '顧客理解', sub: '何を作るかを決める', subBelow: true },
+      { tx: 197, ty: 14, icon: 'user-round-pen', title: '実装', sub: 'AIと作り、確かめる', subBelow: true },
     ],
     nodes: [
-      { x: 10, y: 78, w: 134, h: 46, text: '利用者の現場' },
-      { x: 10, y: 162, w: 134, h: 54, text: '試作を触り決める', sub: '動く試作で', kind: 'human' },
-      { x: 10, y: 254, w: 134, h: 46, text: '決まった要件' },
-      { x: 10, y: 338, w: 134, h: 54, text: '依頼主に確かめる', sub: '仮に決めた点', kind: 'dashed' },
-      { x: 204, y: 74, w: 134, h: 54, text: '約束を承認する', sub: '完了条件など', kind: 'human' },
-      { x: 204, y: 166, w: 134, h: 46, text: 'AIが実装する' },
-      { x: 204, y: 250, w: 134, h: 54, text: '別のAIが判定', sub: '作ったAI以外で' },
-      { x: 204, y: 342, w: 134, h: 46, text: '人が取り込む', kind: 'human' },
+      { x: 1, y: 46, w: 124, h: 36, text: '利用者の現場' },
+      { x: 1, y: 108, w: 124, h: 36, text: '試作を触り決める', kind: 'human' },
+      { x: 1, y: 170, w: 124, h: 36, text: '決まった要件' },
+      { x: 1, y: 232, w: 124, h: 36, text: '依頼主に確かめる', kind: 'dashed' },
+      { x: 175, y: 46, w: 124, h: 36, text: '約束を承認する', kind: 'human' },
+      { x: 175, y: 108, w: 124, h: 36, text: 'AIが実装する' },
+      { x: 175, y: 170, w: 124, h: 36, text: '別のAIが判定' },
+      { x: 175, y: 232, w: 124, h: 36, text: '人が取り込む', kind: 'human' },
     ],
     arrows: [
-      { d: 'M77 124V160' },
-      { d: 'M77 216V252' },
-      { d: 'M77 300V336', kind: 'dashed' },
-      { d: 'M271 128V164' },
-      { d: 'M271 212V248' },
-      { d: 'M271 304V340' },
-      { d: 'M144 277H160V96H202' },
-      { d: 'M204 196H188V352H146', kind: 'dashed' },
-      { d: 'M204 372H174V182H146', kind: 'main' },
+      { d: 'M63 82V106' },
+      { d: 'M63 144V168' },
+      { d: 'M63 206V230', kind: 'dashed' },
+      { d: 'M237 82V106' },
+      { d: 'M237 144V168' },
+      { d: 'M237 206V230' },
+      { d: 'M125 188H138V64H173' },
+      { d: 'M175 126H162V244H127', kind: 'dashed' },
+      { d: 'M175 256H150V126H127', kind: 'main' },
     ],
     labels: [],
   },
@@ -89,24 +90,24 @@ const label = '顧客理解の担当が現場と試作から要件を決め、�
     </defs>
     {l.lanes.map((n) => (
       <>
-        <rect class="dg-box" x={n.x} y={n.y} width={n.w} height={n.h} rx="12" style="fill: none" />
+        {n.frame && <rect class="dg-box" x={n.frame.x} y={n.frame.y} width={n.frame.w} height={n.frame.h} rx="12" style="fill: none" />}
         <svg class="dg-acc" x={n.tx - 22} y={n.ty - 13} width="16" height="16" viewBox="0 0 24 24" style="stroke-width: 2" set:html={getLucideIcon(n.icon)} />
         <text class="dg-acctext" x={n.tx} y={n.ty}>{n.title}{!n.subBelow && <tspan class="dg-small" dx="12" font-weight="400">{n.sub}</tspan>}</text>
-        {n.subBelow && <text class="dg-small" x={n.tx} y={n.ty + 17}>{n.sub}</text>}
+        {n.subBelow && <text class="dg-small" x={n.tx} y={n.ty + 16}>{n.sub}</text>}
       </>
     ))}
     {l.arrows.map((a) => (
       <path
         class={a.kind === 'main' ? 'dg-acc' : 'dg-line'}
         d={a.d}
-        style={a.kind === 'main' ? 'stroke-width: 2.2' : a.kind === 'dashed' ? 'stroke-dasharray: 4 4' : undefined}
+        style={a.kind === 'main' ? `stroke-width: ${l.name === 'tall' ? 1.6 : 2.2}` : a.kind === 'dashed' ? 'stroke-dasharray: 4 4' : undefined}
         marker-end={`url(#wf-mk-${a.kind === 'main' ? 'main-' : ''}${l.name})`}
       />
     ))}
     {l.nodes.map((n) => (
       <>
         <rect class={n.kind === 'human' ? 'dg-accbox' : 'dg-box'} x={n.x} y={n.y} width={n.w} height={n.h} rx="8" stroke-dasharray={n.kind === 'dashed' ? '4 4' : undefined} />
-        <text class={n.kind === 'human' ? 'dg-acctext' : 'dg-text'} x={n.x + n.w / 2} y={n.sub ? n.y + n.h / 2 - 4 : n.y + n.h / 2 + 5} text-anchor="middle">{n.text}</text>
+        <text class={n.kind === 'human' ? 'dg-acctext' : 'dg-text'} x={n.x + n.w / 2} y={n.sub ? n.y + n.h / 2 - 4 : n.y + n.h / 2 + 4.5} text-anchor="middle">{n.text}</text>
         {n.sub && <text class="dg-small" x={n.x + n.w / 2} y={n.y + n.h / 2 + 16} text-anchor="middle">{n.sub}</text>}
       </>
     ))}
