@@ -1,8 +1,8 @@
 ---
-import { getLucideIcon } from '../lib/lucide';
+import { getLucideIcon, type LucideIconName } from '../lib/lucide';
 
 interface Props {
-  name: string;
+  name: LucideIconName;
   class?: string;
 }
 const { name, class: className = 'h-4 w-4' } = Astro.props;

@@ -7,7 +7,7 @@ disable-model-invocation: true
 # dev-preview
 
 This skill covers everything from starting the dev server to handing over the URL. At PreToolUse,
-`.claude/hooks/check-dev-server.sh` checks dependencies and login, and blocks `astro dev` if the checks fail.
+`.claude/hooks/check-dev-server.sh` checks dependencies and blocks `astro dev` if the checks fail.
 The checks themselves are in `.claude/scripts/dev-preflight.sh`; both the hook and this procedure call it.
 
 ## 1. Choose the directory
@@ -26,11 +26,7 @@ git worktree list
 bash .claude/scripts/dev-preflight.sh <dir>
 ```
 
-If it fails, follow the fix given in the output. Ask the user to do the Cloudflare login. Permissions deny
-`wrangler`, so Claude does not run it.
-
-Starting with `CF_REMOTE_BINDINGS=false` replaces KV (`SESSION`) with a local one. `/api/contact` does not
-work locally, logged in or not, because there are no API keys (`TELEGRAM_BOT_TOKEN` etc.).
+If it fails, follow the fix given in the output. `/api/contact` does not work locally because there are no API keys (`TELEGRAM_BOT_TOKEN` etc.).
 
 ## 3. Start
 
@@ -53,8 +49,7 @@ cd <dir> && npx astro dev --background --port <port>
 ## 4. Hand over the URL
 
 Wait until `curl -s -o /dev/null -w '%{http_code}' http://localhost:<port>/` returns 200, then
-give the user the URL of the page to check. Include the name of the worktree you started it in and whether you
-started it with `CF_REMOTE_BINDINGS=false`.
+give the user the URL of the page to check. Include the name of the worktree you started it in.
 
 ## 5. Stop
 

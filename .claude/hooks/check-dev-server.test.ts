@@ -18,7 +18,7 @@ const run = (command: string) =>
   }).status;
 
 describe("check-dev-server hook", () => {
-  const start = "CF_REMOTE_BINDINGS=false npx astro dev";
+  const start = "npx astro dev";
 
   it.each(["~/site", "$HOME/site", `${home}/site`, "site"])("finds the directory given as %s", (dir) => {
     expect(run(`cd ${dir} && ${start}`)).toBe(0);

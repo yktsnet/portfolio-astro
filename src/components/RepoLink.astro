@@ -1,11 +1,12 @@
 ---
 import LucideIcon from './LucideIcon.astro';
-import { getBrandIcon } from '../lib/brand-icons';
+import { getBrandIcon, type BrandIconName } from '../lib/brand-icons';
+import type { LucideIconName } from '../lib/lucide';
 
 interface Props {
   label: string;
   href: string;
-  icon?: string;
+  icon?: BrandIconName | LucideIconName;
 }
 const { label, href, icon = 'github' } = Astro.props;
 const brand = getBrandIcon(icon);
@@ -20,7 +21,7 @@ const iconClass = 'h-3.5 w-3.5 shrink-0';
   {brand ? (
     <svg class={iconClass} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={brand.path} /></svg>
   ) : (
-    <LucideIcon name={icon} class={iconClass} />
+    <LucideIcon name={icon as LucideIconName} class={iconClass} />
   )}
   {label}
   <LucideIcon name="external-link" class="h-3 w-3 shrink-0" />

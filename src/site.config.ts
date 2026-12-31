@@ -1,6 +1,4 @@
-import type { SiteConfig } from "./types";
-
-export const siteConfig: SiteConfig = {
+export const siteConfig = {
   author: "Katsuhiro Yamakawa",
   description:
     "数字から直すものを決め、現場のやり方を変えずに作り、回り出すまで付き合う。Katsuhiro Yamakawa のポートフォリオ。",
@@ -8,4 +6,4 @@ export const siteConfig: SiteConfig = {
   ogLocale: "ja_JP",
   title: "ykts.net",
   url: "https://ykts.net",
-};
+} as const;
