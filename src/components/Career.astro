@@ -1,10 +1,10 @@
 ---
 import FoldToggle from './FoldToggle.astro';
-import { getBrandIcon } from '../lib/brand-icons';
+import { getBrandIcon, type BrandIconName } from '../lib/brand-icons';
 
 type TimelineEntry = { year: string; label: string };
 type LocationGroup = { location: string; items: TimelineEntry[] };
-type StackItem = { name: string; brand: string | null };
+type StackItem = { name: string; brand: BrandIconName | null };
 
 interface Props {
   // The top page puts the two in separate columns, so render one at a time

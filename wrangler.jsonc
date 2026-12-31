@@ -18,12 +18,5 @@
         },
         "observability": {
                 "enabled": true
-        },
-        "kv_namespaces": [
-                {
-                        "binding": "SESSION",
-                        "id": "a1fd815828144dcea2f420e960be567b",
-                        "remote": true
-                }
-        ]
+        }
 }

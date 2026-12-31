@@ -125,10 +125,6 @@
   line-height: var(--tw-leading, calc(1 / 0.6875));
 }
 
-@utility cactus-link {
-  @apply underline underline-offset-2 transition-colors hover:decoration-2 hover:decoration-light-accent dark:hover:decoration-poi-accent;
-}
-
 /* Outer frame and tinted panel for blocks that hold a diagram */
 @utility ui-card {
   @apply rounded-xl border border-zinc-200 bg-white dark:border-poi-border/70 dark:bg-poi-panel/15;

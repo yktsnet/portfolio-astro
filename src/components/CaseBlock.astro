@@ -1,11 +1,24 @@
 ---
 import RepoLink from './RepoLink.astro';
-import type { CaseStudy } from '../data/cases';
 
-interface Props {
-  study: CaseStudy;
-}
-const { study: c } = Astro.props;
+const metrics = [
+  {
+    value: '−5',
+    unit: '時間/月',
+    label: '管理者が勤怠の集計にかけていた時間',
+  },
+  {
+    value: '−3〜4',
+    unit: '万円/月',
+    label: '打刻の偽装と記入漏れで出ていた給与の差異',
+  },
+  {
+    value: '初日',
+    unit: 'から',
+    label: '説明なしでスタッフ全員が使い始めた',
+  },
+];
+
 const tile = 'rounded-lg bg-zinc-100/80 px-3.5 py-3 dark:bg-poi-panel/40';
 // Digits and Japanese text differ in height, so fix the row height to align the descriptions below
 const head = 'flex h-7 items-end whitespace-nowrap';
@@ -16,11 +29,15 @@ const label = 'mt-1 text-balance [word-break:auto-phrase] type-caption leading-5
     Do not box the whole block; put only the numbers and what came after on panels of the same size */}
 <div>
   <p class="font-mono type-caption tracking-widest uppercase text-zinc-500 dark:text-poi-muted">CASE</p>
-  <p class="mt-4 type-subheading font-semibold leading-relaxed text-zinc-900 dark:text-poi-focus">{c.lead}</p>
-  <p class="mt-2 type-body leading-7 text-zinc-700 dark:text-poi-muted">{c.action}</p>
+  <p class="mt-4 type-subheading font-semibold leading-relaxed text-zinc-900 dark:text-poi-focus">
+    人件費6割の根拠を、確かめる手段がなかった
+  </p>
+  <p class="mt-2 type-body leading-7 text-zinc-700 dark:text-poi-muted">
+    マンション管理会社で会計を見ると、人件費が6割で、その根拠の勤務時間は自己申告だった。勤務の流れは変えずに、出退勤をカードをかざすだけにして、申告を記録に替えた。
+  </p>
 
   <dl class="mt-4 grid grid-cols-2 gap-2">
-    {c.metrics.map((m) => (
+    {metrics.map((m) => (
       <div class={tile}>
         <dt class:list={[head, 'font-mono type-heading font-medium text-poi-accent']}>
           <span>{m.value}<span class="ml-1.5 type-caption font-normal text-zinc-500 dark:text-poi-muted">{m.unit}</span></span>
@@ -32,11 +49,16 @@ const label = 'mt-1 text-balance [word-break:auto-phrase] type-caption leading-5
       <dt class:list={[head, 'pb-0.5 type-small font-medium text-zinc-800 dark:text-poi-text']}>
         その後の発展
       </dt>
-      <dd class={label}>{c.followUp}</dd>
+      <dd class={label}>契約書の作成や法人化の相談にも応じた</dd>
     </div>
   </dl>
 
   <div class="mt-4">
-    <RepoLink {...c.article} />
+    {/* The article title is long and wraps to 3 lines on mobile, so show a shortened key point */}
+    <RepoLink
+      label="Zenn — 勤怠を NFC カード1枚に集約する"
+      href="https://zenn.dev/yktsnet/articles/202604-nfc-attendance-raspberry-pi-2"
+      icon="zenn"
+    />
   </div>
 </div>

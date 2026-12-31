@@ -2,7 +2,7 @@ import { siRaspberrypi, siCloudflare, siNixos, siEspressif, siPython, siReact, s
 
 export type BrandIcon = { path: string; hex: string };
 
-const map: Record<string, BrandIcon> = {
+const map = {
   "raspberry-pi": { path: siRaspberrypi.path, hex: siRaspberrypi.hex },
   "cloudflare":   { path: siCloudflare.path,  hex: siCloudflare.hex  },
   "nixos":        { path: siNixos.path,        hex: siNixos.hex       },
@@ -17,8 +17,10 @@ const map: Record<string, BrandIcon> = {
   "typescript":       { path: siTypescript.path,        hex: siTypescript.hex       },
   "terraform":        { path: siTerraform.path,         hex: siTerraform.hex        },
   "zenn":             { path: siZenn.path,              hex: siZenn.hex             },
-};
+} satisfies Record<string, BrandIcon>;
+
+export type BrandIconName = keyof typeof map;
 
 export function getBrandIcon(name: string): BrandIcon | null {
-  return map[name] ?? null;
+  return name in map ? map[name as BrandIconName] : null;
 }

@@ -6,10 +6,10 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://ykts.net',
   output: 'static',
+  // No pages use Astro sessions, so turn them off to avoid injecting an unused SESSION KV binding
+  session: false,
   adapter: cloudflare({
     imageService: 'compile',
-    // PR CI has no Cloudflare credentials. A static-output build does not read remote bindings, so CI turns them off there to let the build pass
-    remoteBindings: process.env.CF_REMOTE_BINDINGS !== 'false',
   }),
   vite: {
     plugins: [tailwindcss()],

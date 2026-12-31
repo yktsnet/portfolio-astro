@@ -68,7 +68,7 @@ When a new size is needed, add a `type-*` class instead of hard-coding.
 
 ### Page rendering and data flow
 
-The site is one top page plus `/photos/` and `/contact/`. The About, Works, and Workflow sections are written directly in `src/pages/index.astro`. The diagrams are SVG in `src/components/DiagramOperations.astro` and `src/components/WorkflowDiagram.astro`, styled by `.dg` in `global.css`. The CASE block's text and numbers are in `src/data/cases.ts`, Zenn links in `src/data/articles.ts`, and the timeline and technical coverage in `src/components/Career.astro`.
+The site is one top page plus `/photos/` and `/contact/`. The About, Works, and Workflow sections are written directly in `src/pages/index.astro`. The diagrams are SVG in `src/components/DiagramOperations.astro` and `src/components/WorkflowDiagram.astro`, styled by `.dg` in `global.css`. The CASE block's text and numbers are in `src/components/CaseBlock.astro`, and the timeline and technical coverage are in `src/components/Career.astro`.
 
 `redirects` in `astro.config.mjs` sends the URLs of removed pages to the matching section of the top page. Keep them, because articles link to those URLs.
 

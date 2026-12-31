@@ -1,11 +1,11 @@
 ---
 // The message: the side that decides what to build and the side that builds are separate, and working prototypes and open questions go back and forth.
 // Accent boxes are where a person decides
-import { getLucideIcon } from '../lib/lucide';
+import { getLucideIcon, type LucideIconName } from '../lib/lucide';
 
 type Node = { x: number; y: number; w: number; h: number; text: string; sub?: string; kind?: 'human' | 'dashed' };
 type Arrow = { d: string; kind?: 'main' | 'dashed' };
-type Lane = { frame?: { x: number; y: number; w: number; h: number }; tx: number; ty: number; icon: string; title: string; sub: string; subBelow?: boolean };
+type Lane = { frame?: { x: number; y: number; w: number; h: number }; tx: number; ty: number; icon: LucideIconName; title: string; sub: string; subBelow?: boolean };
 type Label = { x: number; y: number; text: string; main?: boolean; anchor?: 'start' | 'middle' };
 type Layout = { name: string; class: string; viewBox: string; lanes: Lane[]; nodes: Node[]; arrows: Arrow[]; labels: Label[] };
 

@@ -23,11 +23,8 @@ case "$dir" in
 esac
 [[ "$dir" != /* ]] && dir="$cwd/$dir"
 
-opt=""
-grep -q 'CF_REMOTE_BINDINGS=false' <<<"$cmd" && opt="--no-remote"
-
 script="$(dirname "$0")/../scripts/dev-preflight.sh"
-if ! msg=$(bash "$script" "$dir" $opt 2>&1); then
+if ! msg=$(bash "$script" "$dir" 2>&1); then
   echo "$msg" >&2
   exit 2
 fi
