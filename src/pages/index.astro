@@ -4,6 +4,7 @@ import MainLayout from '../layouts/MainLayout.astro';
 import Career from '../components/Career.astro';
 import CaseBlock from '../components/CaseBlock.astro';
 import DiagramOperations from '../components/DiagramOperations.astro';
+import DiagramPlatform from '../components/DiagramPlatform.astro';
 import Fold from '../components/Fold.astro';
 import FoldToggle from '../components/FoldToggle.astro';
 import LucideIcon from '../components/LucideIcon.astro';
@@ -39,6 +40,27 @@ const origins = [
 
 // GitHub opens the English README first, so link straight to the Japanese one
 const readme = (repo: string) => `https://github.com/yktsnet/${repo}/blob/main/README.ja.md`;
+
+const platformWorks = [
+  {
+    icon: 'shield-check',
+    title: 'ハーネスとガードレール',
+    short: 'hooksとNixで、複数マシンとAI CLIに同じ制約を強制する',
+    repo: 'dotfiles-public',
+  },
+  {
+    icon: 'git-branch',
+    title: 'チーム開発の手順と検証',
+    short: '保証の承認と別AIによる判定を、コピーで配れる単位にまとめる',
+    repo: 'sdlc-kit',
+  },
+  {
+    icon: 'bar-chart-3',
+    title: '利用状況の可視化と評価',
+    short: 'スプレッドシートの運用を変えず、AI利用と成果を評価・採用につなぐ',
+    repo: 'mgmt-kit',
+  },
+] as const;
 
 const works = [
   {
@@ -103,7 +125,7 @@ const sections: SectionLink[] = [
       <SectionHead
         kicker="About"
         title={'実装から来た人間ではない。\n事業を回す側にいて、開発もやるようになった。'}
-        lead={'学習塾を12年、合同会社を設立から清算まで経営してきた。いまは受託開発の企業に勤めながら、現場で使った仕組みは公開している。'}
+        lead={'学習塾を12年、合同会社を設立から清算まで経営してきた。いまは開発会社で、AIと開発するチームの環境・手順・評価の仕組みまで設計して運用している。'}
       />
     </div>
 
@@ -150,16 +172,46 @@ const sections: SectionLink[] = [
     </div>
   </section>
 
-  {/* 2. Works: the numbers are in the About case, so say only what each one does */}
+  {/* 2. Works: show the AI development platform stack first, then the back-office automation work built on the same principle */}
   <TrailGrid variant="divider" class="mt-20 sm:mt-24" />
   <section id="works" class="mt-16 scroll-mt-32 sm:mt-20">
     <SectionHead
       kicker="Works"
-      title={'操作が増えると現場では使われなくなる。\n誰がどう使うかを、まず考えて設計する。'}
-      lead="原因はたいてい機能不足ではなく、新しい画面を覚え直す手間にある。使われなければ記録が集まらず、経費のどこを直せばよいかも見えないままになる。"
+      title={'人が注意し続ける前提では回らない。\n裏側を仕組みにして、現場のやり方に載せる。'}
+      lead="新しい操作や細かい規約を増やすと、忙しい現場ほど守られなくなる。開発チームでも事務の現場でも、制約と集計を裏側に置き、使う人の手間を増やさず定着させている。"
     />
     {/* On mobile show the diagram first so the topic is visible before reading the text */}
     <article class="mt-8 grid overflow-hidden ui-card sm:mt-12 md:grid-cols-2">
+      <div class="p-5 sm:p-9 lg:p-10">
+        <p class="flex items-center gap-2 font-mono type-label text-poi-accent">
+          <LucideIcon name="layers" />
+          <span class="tracking-widest text-zinc-500 dark:text-poi-muted">AI PLATFORM</span>
+        </p>
+        <h3 class="mt-3 type-heading font-semibold text-zinc-900 dark:text-poi-focus">AI開発の基盤と組織運用</h3>
+        <p class="mt-3.5 type-body leading-7 text-zinc-700 dark:text-poi-muted">禁止や手順を文章で頼むと、人やAIの注意力が落ちた時点で崩れる。強制・手順・可視化を3つのリポに分け、自分の環境で確かめた仕組みをチームへ配っている。</p>
+        <ul class="mt-5 space-y-4 border-t border-zinc-200 pt-4 md:mt-6 md:pt-5 dark:border-poi-border/60">
+          {platformWorks.map((w) => (
+            <li class="flex gap-2.5 type-body text-zinc-800 dark:text-poi-focus">
+              <LucideIcon name={w.icon} class="mt-0.5 h-4 w-4 shrink-0 text-poi-accent" />
+              <div>
+                <p>{w.title}</p>
+                <p class="mt-0.5 type-caption leading-6 text-zinc-500 dark:text-poi-muted">{w.short}</p>
+                <RepoLink label={w.repo} href={readme(w.repo)} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5 flex gap-2 rounded-lg bg-zinc-100/80 px-3.5 py-2.5 type-caption leading-6 text-zinc-700 dark:bg-poi-panel/40 dark:text-poi-text">
+          <LucideIcon name="trending-up" class="mt-1 h-3.5 w-3.5 shrink-0 text-poi-accent" />
+          勤務先の開発会社で運用。AI利用の日次可視化、新人でも揃う成果物、採用基準の統一を実現
+        </p>
+      </div>
+      <div class="order-first flex items-center justify-center border-b ui-subpanel px-5 py-4 sm:p-5 md:order-last md:border-b-0 md:border-l">
+        <DiagramPlatform />
+      </div>
+    </article>
+
+    <article class="mt-6 grid overflow-hidden ui-card sm:mt-8 md:grid-cols-2">
       <div class="p-5 sm:p-9 lg:p-10">
         <p class="flex items-center gap-2 font-mono type-label text-poi-accent">
           <LucideIcon name="table" />
@@ -220,6 +272,7 @@ const sections: SectionLink[] = [
           <RepoLink label="旧来の開発との違い" href="https://github.com/yktsnet/sdlc-kit/blob/main/docs/development-approach.md" />
           <RepoLink label="sdlc-kit" href={readme('sdlc-kit')} />
           <RepoLink label="dotfiles-public" href={readme('dotfiles-public')} />
+          <RepoLink label="mgmt-kit" href={readme('mgmt-kit')} />
           <RepoLink
             label="Zenn — 保証駆動開発 (GDD)"
             href="https://zenn.dev/yktsnet/articles/202608-guarantee-driven-development"
