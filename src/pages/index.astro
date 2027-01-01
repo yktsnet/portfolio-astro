@@ -51,13 +51,13 @@ const platformWorks = [
   {
     icon: 'git-branch',
     title: 'チーム開発の手順と検証',
-    short: '保証の承認と別AIによる判定を、コピーで配れる単位にまとめる',
+    short: '手順と検証をコピーで配れる単位にまとめ、成果物の形を揃える',
     repo: 'sdlc-kit',
   },
   {
     icon: 'bar-chart-3',
     title: '利用状況の可視化と評価',
-    short: 'スプレッドシートの運用を変えず、AI利用と成果を評価・採用につなぐ',
+    short: 'シートの運用を変えず、AI利用と成果を評価・採用につなぐ',
     repo: 'mgmt-kit',
   },
 ] as const;
@@ -203,7 +203,7 @@ const sections: SectionLink[] = [
         </ul>
         <p class="mt-5 flex gap-2 rounded-lg bg-zinc-100/80 px-3.5 py-2.5 type-caption leading-6 text-zinc-700 dark:bg-poi-panel/40 dark:text-poi-text">
           <LucideIcon name="trending-up" class="mt-1 h-3.5 w-3.5 shrink-0 text-poi-accent" />
-          勤務先の開発会社で運用。AI利用の日次可視化、新人でも揃う成果物、採用基準の統一を実現
+          勤務先の開発会社で運用。AI利用の日次可視化と、成果物・採用基準の統一を実現
         </p>
       </div>
       <div class="order-first flex items-center justify-center border-b ui-subpanel px-5 py-4 sm:p-5 md:order-last md:border-b-0 md:border-l">
@@ -248,7 +248,7 @@ const sections: SectionLink[] = [
     <SectionHead
       kicker="Workflow"
       title={'AIと開発するときは、\n顧客理解と実装を分けて行き来している。'}
-      lead="AIで実装が速くなると、詰まるのは「何を作るか決めること」と「出力の検証」になる。人の時間はこの2つに充てる。勤務先の開発会社でも、この進め方で運用している。"
+      lead="AIで実装が速くなると、詰まるのは「何を作るか決めること」と「出力の検証」になる。人の時間はこの2つに充てる。"
     />
     <article class="mt-10 overflow-hidden ui-card sm:mt-12">
       <div class="p-6 sm:p-8">
@@ -267,12 +267,9 @@ const sections: SectionLink[] = [
         ))}
       </div>
       <div class="flex flex-col gap-3 border-t border-zinc-200 px-6 py-5 sm:px-7 md:flex-row md:items-center md:justify-between dark:border-poi-border/60">
-        <p class="type-caption text-zinc-500 dark:text-poi-muted">手順、設定、考え方の詳細</p>
+        <p class="type-caption text-zinc-500 dark:text-poi-muted">考え方の詳細</p>
         <div class="flex flex-wrap gap-x-7 gap-y-3">
           <RepoLink label="旧来の開発との違い" href="https://github.com/yktsnet/sdlc-kit/blob/main/docs/development-approach.md" />
-          <RepoLink label="sdlc-kit" href={readme('sdlc-kit')} />
-          <RepoLink label="dotfiles-public" href={readme('dotfiles-public')} />
-          <RepoLink label="mgmt-kit" href={readme('mgmt-kit')} />
           <RepoLink
             label="Zenn — 保証駆動開発 (GDD)"
             href="https://zenn.dev/yktsnet/articles/202608-guarantee-driven-development"
