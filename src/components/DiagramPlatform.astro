@@ -1,0 +1,51 @@
+---
+const label = '個人のハーネス層（dotfiles-public）からチーム開発層（sdlc-kit）、組織・評価層（mgmt-kit）へと仕組みが積み上がり、運用につながる3層図';
+---
+{/* The message: rules enforced at the harness layer scale into team workflows and then into organization-wide evaluation without overlap */}
+<svg class="dg dg-compact mx-auto block h-auto w-full max-w-[340px] md:hidden" viewBox="0 0 300 256" role="img" aria-label={label}>
+  <defs>
+    <marker id="dg-pf-mk-sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="dg-mk" d="M0 1L9 5L0 9z" /></marker>
+  </defs>
+
+  <rect class="dg-box" x="8" y="8" width="284" height="64" rx="8" />
+  <text x="150" y="33" class="dg-text" text-anchor="middle">1. ハーネス層 — dotfiles-public</text>
+  <text x="150" y="54" class="dg-small" text-anchor="middle">hooksとNixで規約を機械的に強制</text>
+
+  <path class="dg-line" marker-end="url(#dg-pf-mk-sp)" d="M150 72V94" />
+  <text x="160" y="87" class="dg-small" text-anchor="start">チームへ展開</text>
+
+  <rect class="dg-box" x="8" y="96" width="284" height="64" rx="8" />
+  <text x="150" y="121" class="dg-text" text-anchor="middle">2. チーム開発層 — sdlc-kit</text>
+  <text x="150" y="142" class="dg-small" text-anchor="middle">手順と別AI検証で成果物の形を揃える</text>
+
+  <path class="dg-line" marker-end="url(#dg-pf-mk-sp)" d="M150 160V182" />
+  <text x="160" y="175" class="dg-small" text-anchor="start">成果と利用量</text>
+
+  <rect class="dg-accbox" x="8" y="184" width="284" height="64" rx="8" />
+  <text x="150" y="209" class="dg-acctext" text-anchor="middle">3. 組織・評価層 — mgmt-kit</text>
+  <text x="150" y="230" class="dg-small" text-anchor="middle">シートのまま育成・評価・採用</text>
+</svg>
+
+<svg class="dg hidden h-auto w-full md:block" viewBox="0 0 400 320" role="img" aria-label={label}>
+  <defs>
+    <marker id="dg-pf-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="dg-mk" d="M0 1L9 5L0 9z" /></marker>
+  </defs>
+
+  <rect class="dg-box" x="24" y="16" width="352" height="76" rx="8" />
+  <text x="200" y="46" class="dg-text" text-anchor="middle">1. ハーネス層 — dotfiles-public</text>
+  <text x="200" y="70" class="dg-small" text-anchor="middle">hooksとNixで、複数マシン・AI CLIに規約を強制</text>
+
+  <path class="dg-line" marker-end="url(#dg-pf-mk)" d="M200 92V120" />
+  <text x="212" y="110" class="dg-small" text-anchor="start">同じ仕組みをチームへ</text>
+
+  <rect class="dg-box" x="24" y="122" width="352" height="76" rx="8" />
+  <text x="200" y="152" class="dg-text" text-anchor="middle">2. チーム開発層 — sdlc-kit</text>
+  <text x="200" y="176" class="dg-small" text-anchor="middle">手順と別AIの検証を配り、成果物の形を揃える</text>
+
+  <path class="dg-line" marker-end="url(#dg-pf-mk)" d="M200 198V226" />
+  <text x="212" y="216" class="dg-small" text-anchor="start">揃った成果と利用量</text>
+
+  <rect class="dg-accbox" x="24" y="228" width="352" height="76" rx="8" />
+  <text x="200" y="258" class="dg-acctext" text-anchor="middle">3. 組織・評価層 — mgmt-kit</text>
+  <text x="200" y="282" class="dg-small" text-anchor="middle">シート運用のまま、育成・評価・採用につなぐ</text>
+</svg>
