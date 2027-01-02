@@ -19,11 +19,11 @@ const metrics = [
   },
 ];
 
-const tile = 'rounded-lg bg-zinc-100/80 px-3.5 py-3 dark:bg-poi-panel/40';
+const tile = 'rounded-lg border border-zinc-200/70 bg-zinc-100/80 px-4 py-3 dark:border-poi-border/50 dark:bg-poi-panel/40';
 // Digits and Japanese text differ in height, so fix the row height to align the descriptions below
 const head = 'flex h-7 items-end whitespace-nowrap';
 // At panel width the description wraps with one character left on the last line, so balance the lines and break at phrase boundaries where the browser supports it
-const label = 'mt-1 text-balance [word-break:auto-phrase] type-caption leading-5 text-zinc-600 dark:text-poi-muted';
+const label = 'mt-1.5 text-balance [word-break:auto-phrase] type-caption leading-5 text-zinc-600 dark:text-poi-muted';
 ---
 {/* Placed next to PRINCIPLES to show, with one case, how the principles turned into numbers.
     Do not box the whole block; put only the numbers and what came after on panels of the same size */}
@@ -36,11 +36,11 @@ const label = 'mt-1 text-balance [word-break:auto-phrase] type-caption leading-5
     マンション管理会社で会計を見ると、人件費が6割で、その根拠の勤務時間は自己申告だった。勤務の流れは変えずに、出退勤をカードをかざすだけにして、申告を記録に替えた。
   </p>
 
-  <dl class="mt-4 grid grid-cols-2 gap-2">
+  <dl class="mt-4 grid grid-cols-2 gap-3">
     {metrics.map((m) => (
       <div class={tile}>
-        <dt class:list={[head, 'font-mono type-heading font-medium text-poi-accent']}>
-          <span>{m.value}<span class="ml-1.5 type-caption font-normal text-zinc-500 dark:text-poi-muted">{m.unit}</span></span>
+        <dt class:list={[head, 'font-mono type-heading font-semibold tracking-tight tabular-nums text-poi-accent']}>
+          <span>{m.value}<span class="ml-1.5 type-caption font-normal tracking-normal text-zinc-500 dark:text-poi-muted">{m.unit}</span></span>
         </dt>
         <dd class={label}>{m.label}</dd>
       </div>
